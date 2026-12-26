@@ -36,6 +36,8 @@ Versions are on GitHub (private: github.com/Navi-Analyst/truemix).
 - **Repo split:** the old repo was renamed and made private (full history and working notes); a clean public copy with a fresh history is made by `tools/publish_public.py` (cleans the personal notes, refuses to publish if any remain). The online app now runs from the public copy, so a change reaches visitors only after publishing.
 - **"Ready to go public" marketing review** (13 findings: 3 blockers, 6 should, 4 nice). Applied the blockers and #4-#7, #9: what TrueMix is plus links on the online landing page; no green "pays for itself" without a margin (real brand); honest trim-claim wording (any trim matches the answer key at the $2 break-even; YouTube is the miss); live test dates and no dates from old data; Cut budget first for executives; "Models expect" on the planner tile; every range says what it is; narrower real-data claims. All tests pass.
 
+- **Review polish #10-#12:** the Overview's trust card puts each light on its title line with the text full width; "4 channels · 61% of ad spend"; full dates with the year ("Data 25 Nov 2024 – 24 Nov 2026", "Updated 22 Dec 2026"); What changed says its % is on full weeks; the waterfall axis reads $9.5M; a new README Overview screenshot with the intro box; the GIF's first frame without the mouse cursor. #13 (story first on phones) left as is.
+
 **Decisions**
 - Resume and LinkedIn advice reviewed: don't call TrueMix "open-source" while the repo is private with no license; say four models (incl. Google Meridian); "never lost money" applies to the careful same-budget plan only.
 

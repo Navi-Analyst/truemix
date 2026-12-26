@@ -247,7 +247,7 @@ def summary(client, target, info, models, advice, actions, monthly):
     with right, style.card("exec_trust", "Can we trust this?",
                            help="Data: the checks before any model runs. Predictions: each model's miss on recent weeks it "
                                 "never saw. Agreement: where the models agree, and where they don't."):
-        st.markdown(style.grouped_list(_trust_rows(client, target, models, advice, money)), unsafe_allow_html=True)
+        st.markdown(style.grouped_list(_trust_rows(client, target, models, advice, money), stacked=True), unsafe_allow_html=True)
         st.markdown(style.linked("See how accurate the models are", "accuracy"), unsafe_allow_html=True)
 
 
@@ -280,7 +280,7 @@ def _do_now(client, target, models, advice, monthly, money):
                     notes += (f'<br><span class="cp-card-sub">{html.escape(style.campaign_name(c))}: your lift test '
                               f'says it pays overall (${t["roi"]:.2f} per $1); only the extra spend doesn\'t.</span>')
         out.append(f'<p style="margin:0 0 .9rem 0">{style.verdict_pill(v)} '
-                   f'<span class="cp-card-sub">{g["spend_share"].sum():.0%} of ad spend</span><br>'
+                   f'<span class="cp-card-sub">{_plural(len(g), "channel")} · {g["spend_share"].sum():.0%} of ad spend</span><br>'
                    f'<b>{html.escape(", ".join(style.campaign_name(c) for c in g["campaign"]))}</b>{extra}{notes}</p>')
     return "".join(out)
 

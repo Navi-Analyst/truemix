@@ -438,7 +438,7 @@ def change_bridge_chart(labels, changes, before, after, before_label, after_labe
     low = min(before, after, *(before + np.cumsum(changes)))
     high = max(before, after, *(before + np.cumsum(changes)))
     pad = (high - low) * 0.25 or abs(high) * 0.05
-    fig.update_yaxes(range=[max(0, low - pad), high + pad], tickformat="$,.0f" if money else ",.0f")
+    fig.update_yaxes(range=[max(0, low - pad), high + pad], tickformat="$.3~s" if money else ".3~s")   # $9.5M, not $9,500,000
     fig.update_xaxes(showgrid=False, tickangle=-30)
     fig.update_layout(showlegend=False, bargap=0.3)
     return _style(fig, "", "", 460, top=30)

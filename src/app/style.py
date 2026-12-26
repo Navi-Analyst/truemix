@@ -293,11 +293,11 @@ def _context(client):
         if site.exists():
             dates = pd.to_datetime(pd.read_csv(site, usecols=["date"])["date"])
             end = dates.max()
-            parts.append(f"Data {dates.min():%b %Y} – {end.day} {end:%b %Y}")
+            parts.append(f"Data {dates.min().day} {dates.min():%b %Y} – {end.day} {end:%b %Y}")
         log = client_paths(client)["results"] / "refresh_log.csv"
         if log.exists():
             last = pd.Timestamp(pd.read_csv(log)["refreshed_at"].iloc[-1])
-            parts.append(f"Updated {last.day} {last:%b}")
+            parts.append(f"Updated {last.day} {last:%b %Y}")
     except Exception:
         pass
     return '<div class="cp-context">' + '<span class="dot">·</span>'.join(f"<span>{p}</span>" for p in parts) + "</div>"
@@ -454,8 +454,15 @@ def channel_link(client, campaign):
     return f"channel?client={quote(str(client))}&channel={quote(str(campaign))}"
 
 
-def grouped_list(rows):
-    """rows: dicts with title, detail, status (pass/warn/fail) and count."""
+def grouped_list(rows, stacked=False):
+    """rows: dicts with title, detail, status (pass/warn/fail) and count.
+    stacked: the badge sits on the title line and the detail runs the full width below (narrow cards)."""
+    if stacked:
+        items = "".join(f'<li style="display:block"><div><b>{html.escape(r["title"])}</b> '
+                        f'{pill(r["status"]) if r.get("status") else ""}</div>'
+                        f'<small style="display:block;margin-top:.2rem">{html.escape(r["detail"])}</small></li>'
+                        for r in rows)
+        return f'<ul class="cp-list">{items}</ul>'
     items = "".join(f'<li><span><b>{html.escape(r["title"])}</b><small>{html.escape(r["detail"])}</small></span>'
                     f'{pill(r["status"]) if r.get("status") else "<span></span>"}<span class="n">{r["count"]}</span></li>' for r in rows)
     return f'<ul class="cp-list">{items}</ul>'

@@ -127,8 +127,9 @@ def page():
     rng = lambda s: signed(s.min()) if abs(s.max() - s.min()) < 0.5 else f"{signed(s.min())} to {signed(s.max())}"
     cols = st.columns(4)
     cols[0].metric(f"{info['result_name'].capitalize()} this period", amount(facts["actual_now"]),
-                   f"{change / facts['actual_before']:+.1%}" if facts["actual_before"] else None,
-                   help="Measured on your site, not the platforms' claims.")
+                   f"{change / facts['actual_before']:+.1%} (full weeks)" if facts["actual_before"] else None,
+                   help="Measured on your site, not the platforms' claims. Full Monday-Sunday weeks only, so the % can "
+                        "differ slightly from the Overview's.")
     cols[1].metric("Comparison period", amount(facts["actual_before"]))
     cols[2].metric("Change driven by ads", rng(media),
                    help="What the ads brought in this period minus the comparison period, by each model's split of "
