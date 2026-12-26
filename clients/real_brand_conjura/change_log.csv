@@ -1,0 +1,2 @@
+id,check,platform,campaign,date,problem,action,column,before,after,reason,ref,decision,decided_by,decided_at
+Missing dates|google_ads|Google_Shopping|2022-09-08,Missing dates,google_ads,Google_Shopping,2022-09-08,no data 2022-09-08 to 2022-10-13 (36 days),fill_gap,2022-09-08 to 2022-10-13,,,"The models need a value for every day. The campaign was running before and after the gap, so this looks like a reporting outage. Fill each missing day with a straight-line estimate between the days on either side.",,rejected,person,2026-12-21T22:05:20

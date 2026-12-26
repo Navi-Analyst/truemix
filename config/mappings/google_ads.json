@@ -1,0 +1,23 @@
+{
+  "platform": "google_ads",
+  "kind": "ads",
+  "file_name_hints": [
+    "google"
+  ],
+  "date_format": "%Y-%m-%d",
+  "columns": {
+    "Day": "date",
+    "Campaign": "campaign",
+    "Cost": "spend",
+    "Impr.": "impressions",
+    "Clicks": "clicks",
+    "Conversions": "conversions",
+    "Conv. value": "conv_value",
+    "Currency code": "currency"
+  },
+  "optional_columns": [
+    "Conversions",
+    "Conv. value",
+    "Currency code"
+  ]
+}

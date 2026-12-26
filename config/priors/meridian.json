@@ -1,0 +1,86 @@
+{
+  "frozen": "2026-12-18, before Meridian's first full run (statistics review docs/stats_reviews/2026-12-17-meridian-design.md; owner approved all six owner's calls). Change only with a written reason in CLAUDE.md. Kept out of the business profile so that changing a Meridian setting doesn't mark Models 1-3 as out of date.",
+  "media_input": {
+    "value": "spend",
+    "why": "Spend is both Meridian's media and media_spend, so curves and ROIs are in dollars like Models 1-3. Search impressions follow demand, so they would carry demand into the ad variable."
+  },
+  "baseline": {
+    "knots": 1,
+    "allows_negative_aggregate_baseline": false,
+    "why": "A constant baseline plus our own trend, seasonality, holiday and one-off controls (exactly Model 3's). Knots on top would count seasonality twice and can soak up the ads' credit."
+  },
+  "roi": {
+    "distribution": "LogNormal",
+    "mu": 0.2,
+    "sigma": 0.9,
+    "why": "Meridian's default and Model 3's frozen prior (median 1.22, 90% range 0.28-5.3). Not tuned to the demo."
+  },
+  "hill_slope": {
+    "value": "Meridian default (fixed at 1)",
+    "why": "Owner's call 2026-12-18 (option A): diminishing returns everywhere, no channel-type shape rule, so Meridian is an independent opinion. It can't show an S-curve (expect YouTube's next dollar to be missed)."
+  },
+  "half_point": {
+    "value": "Meridian default",
+    "why": "TruncatedNormal(0.8, 0.8, 0.1, 10) x median weekly spend. Independence."
+  },
+  "adstock_weekly": {
+    "distribution": "Beta",
+    "alpha": 1,
+    "beta": 3,
+    "max_lag": 3,
+    "max_lag_tv": 7,
+    "why": "Owner's call 2026-12-18: Model 3's carry-over prior. Meridian counts lags 0 to max_lag, so max_lag 3 = 4 weekly weights (7 = 8 weeks when a TV campaign is present). With Meridian's Uniform(0, 1) the lift test translated into Search Brand 3.88 (truth 3.0) instead of 3.59."
+  },
+  "promotion": {
+    "role": "non-media treatment, baseline value 0 (no discount)",
+    "distribution": "TruncatedNormal",
+    "loc": 0,
+    "scale": 0.2,
+    "low": 0,
+    "high": 1,
+    "why": "Owner's call 2026-12-18: a sale can only add sales; share of revenue 0-40%, median about 13% (twice Meridian's default scale, not tuned to the demo's 5%)."
+  },
+  "controls_and_noise": {
+    "controls_sigma": 1.0,
+    "noise_sigma": 1.0,
+    "value": "controls Normal(0, 1) on standardised controls, noise HalfNormal(1) (both on Meridian's standardised revenue scale)",
+    "why": "Changed 2026-12-19 from Meridian's defaults (5 and 5), owner approved, before any fit and without the answer key: the prior predictive check simulated weekly revenue from -1.66x to 3.67x the best week (aim 0-3x), mostly from the controls. 1 and 1 give 0.17x to 1.99x; ads' share unchanged (13-63%). In dollars about the freedom Model 3 got on 2026-12-12 (a control up to about +/-$66K a week, noise about $33K)."
+  },
+  "lift_tests": {
+    "use": "holdouts measured on the run's own target, listed in common.CALIBRATE_ON",
+    "how": "the campaign's ROI prior becomes LogNormal(ln(measured ROI), standard error / spend in test) over the test's own weeks (ChannelCalibrationSpec)",
+    "extra_log_sd": 0.0,
+    "why": "Demo: no extra widening, so Models 3 and 4 learn equally from the test. Real clients (not built yet): +0.10 log-SD, in quadrature, for a short, platform-measured or old test, the same rule for Model 3."
+  },
+  "target": {
+    "value": "revenue only in Phase 1",
+    "why": "Owner's call 2026-12-18: for transactions Meridian replaces our ROI prior with its own, so the comparison wouldn't be fair."
+  },
+  "runs": {
+    "quick": {
+      "n_chains": 2,
+      "n_adapt": 300,
+      "n_burnin": 100,
+      "n_keep": 200
+    },
+    "full": {
+      "n_chains": 4,
+      "n_adapt": 1000,
+      "n_burnin": 500,
+      "n_keep": 1000
+    },
+    "long": {
+      "n_chains": 4,
+      "n_adapt": 2000,
+      "n_burnin": 500,
+      "n_keep": 2000
+    },
+    "target_accept": 0.9,
+    "retry_target_accept": 0.95,
+    "seed": 20261218,
+    "why": "Owner's call 2026-12-18: if a full run still diverges after the 0.95 retry, try the long adaptation; if that still fails, the run is refused. The rule is never loosened to fit a result."
+  },
+  "changes_after_freeze": [
+    "2026-12-19: controls sd 5 -> 1 and noise sd 5 -> 1 after the prior predictive check (before any fit, no answer key used). Owner approved."
+  ]
+}

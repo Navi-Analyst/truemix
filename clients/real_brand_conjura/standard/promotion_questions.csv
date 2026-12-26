@@ -1,0 +1,6 @@
+week,kind,question,status
+2022-11-14,sales_jump,"Sales in the week of 14 Nov 2022 were 34% above the usual level (ad spend up 9%), and no promotion is recorded. Was there a sale or discount?",waiting
+2022-11-21,sale_no_jump,"The discount in the week of 21 Nov 2022 was higher than usual (average 6.0%, against a usual 0.1%), but sales were 4% below the usual level. Is the discount figure right?",waiting
+2023-04-17,sale_no_jump,"The discount in the week of 17 Apr 2023 was higher than usual (average 6.1%, against a usual 0.1%), but sales were 9% below the usual level. Is the discount figure right?",waiting
+2023-05-01,sale_no_jump,"The discount in the week of 1 May 2023 was higher than usual (average 6.5%, against a usual 0.1%), but sales were 4% above the usual level. Is the discount figure right?",waiting
+2023-05-08,sale_no_jump,"The discount in the week of 8 May 2023 was higher than usual (average 5.6%, against a usual 0.1%), but sales were 2% above the usual level. Is the discount figure right?",waiting

@@ -1,0 +1,20 @@
+{
+  "platform": "ga4",
+  "kind": "site",
+  "file_name_hints": [
+    "ga4",
+    "analytics"
+  ],
+  "date_format": "%Y%m%d",
+  "columns": {
+    "date": "date",
+    "sessions": "sessions",
+    "totalUsers": "users",
+    "transactions": "transactions",
+    "purchaseRevenue": "revenue"
+  },
+  "optional_columns": [
+    "sessions",
+    "totalUsers"
+  ]
+}

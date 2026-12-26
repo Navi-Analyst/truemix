@@ -1,0 +1,32 @@
+{
+ "0e48f88f6e66029d": {
+  "file": "tiktok_ads_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:12"
+ },
+ "4e25528c8b25370a": {
+  "file": "promotions_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:12"
+ },
+ "52eb6c4ab02b048f": {
+  "file": "meta_ads_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:12"
+ },
+ "789104fdac23744f": {
+  "file": "google_ads_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:12"
+ },
+ "b499adfb28c10900": {
+  "file": "ga4_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:12"
+ },
+ "ec4ec92cb5fc3fbc": {
+  "file": "lift_tests_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:12"
+ }
+}

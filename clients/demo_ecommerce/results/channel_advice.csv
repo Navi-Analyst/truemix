@@ -1,0 +1,8 @@
+target,campaign,platform,verdict,headline,why,next_dollar,spend_share,light
+revenue,Prospecting_Broad,meta_ads,trim,Consider trimming up to 10%,"Each extra $1 brings back about $1.25 (the middle of the models' answers), and every model is sure it's less than $2.00 (your break-even).",1.2511068228013662,0.244,amber
+revenue,PMax_Shopping,google_ads,trim,Consider trimming up to 10%,"Each extra $1 brings back about $0.96 (the middle of the models' answers), and every model is sure it's less than $2.00 (your break-even).",0.9632486173516761,0.161,amber
+revenue,YouTube_Awareness,google_ads,trim,Consider trimming up to 10%,"Each extra $1 brings back about $0.79 (the middle of the models' answers), and every model is sure it's less than $2.00 (your break-even).",0.786353274401425,0.112,amber
+revenue,Search_Brand,google_ads,trim,Consider trimming up to 10%,"Each extra $1 brings back about $0.70 (the middle of the models' answers), and every model is sure it's less than $2.00 (your break-even).",0.7003983070621145,0.09,amber
+revenue,Search_NonBrand,google_ads,keep,Keep as is for now,"Each extra $1 brings back about $1.66 (the middle of the models' answers), but the models can't say whether that's above or below $2.00 (your break-even).",1.660905425607993,0.2,amber
+revenue,Retargeting_DPA,meta_ads,keep,Keep as is for now,"Each extra $1 brings back about $1.48 (the middle of the models' answers), but the models can't say whether that's above or below $2.00 (your break-even).",1.4753799830164263,0.103,amber
+revenue,Awareness_Spark,tiktok_ads,keep,Keep as is for now,"Each extra $1 brings back about $0.90 (the middle of the models' answers), but the models can't say whether that's above or below $2.00 (your break-even).",0.9027246465181697,0.089,amber

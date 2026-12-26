@@ -1,0 +1,13 @@
+model,target,campaign,current_spend,recommended_spend,expected_change,guardrail_applied,scenario,extra_share,platform,change_share,expected_change_low,expected_change_high,period,voters,data_version
+regression,revenue,Google_PMax,479.08,479.08,0.0,kept as is: don't move money yet,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+regression,revenue,Google_Search,24.39,24.39,0.0,kept as is: don't move money yet,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+regression,revenue,Google_Shopping,0.0,0.0,0.0,,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+ridge,revenue,Google_PMax,479.08,479.08,0.0,kept as is: don't move money yet,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+ridge,revenue,Google_Search,24.39,24.39,0.0,kept as is: don't move money yet,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+ridge,revenue,Google_Shopping,0.0,0.0,0.0,,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+pymc_mmm,revenue,Google_PMax,479.08,479.08,0.0,kept as is: don't move money yet,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+pymc_mmm,revenue,Google_Search,24.39,24.39,0.0,kept as is: don't move money yet,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+pymc_mmm,revenue,Google_Shopping,0.0,0.0,0.0,,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+consensus,revenue,Google_PMax,479.08,479.08,0.0,kept as is: don't move money yet,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+consensus,revenue,Google_Search,24.39,24.39,0.0,kept as is: don't move money yet,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270
+consensus,revenue,Google_Shopping,0.0,0.0,0.0,,same budget,0.0,google_ads,0.0,0.0,0.0,per day,"regression, ridge, pymc_mmm",e565b270

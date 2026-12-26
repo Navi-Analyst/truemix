@@ -1,0 +1,29 @@
+{
+  "platform": "google_ads",
+  "kind": "ads",
+  "file_name_hints": [
+    "google"
+  ],
+  "date_format": "%Y-%m-%d",
+  "columns": {
+    "segments.date": "date",
+    "customer.id": "account",
+    "customer.currency_code": "currency",
+    "campaign.name": "campaign",
+    "metrics.cost_micros": "spend",
+    "metrics.impressions": "impressions",
+    "metrics.clicks": "clicks",
+    "metrics.conversions": "conversions",
+    "metrics.conversions_value": "conv_value"
+  },
+  "optional_columns": [
+    "customer.id",
+    "customer.currency_code",
+    "metrics.conversions",
+    "metrics.conversions_value"
+  ],
+  "divide": {
+    "metrics.cost_micros": 1000000
+  },
+  "_note": "Google Ads API / scripts export: cost comes in micros (1,000,000 = 1 unit of the account's currency)."
+}

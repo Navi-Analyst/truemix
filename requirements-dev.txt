@@ -1,0 +1,5 @@
+# For working on TrueMix on your own PC: the app, plus tests and notebooks.
+# Install:  pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==9.2.0
+jupyter==1.1.1

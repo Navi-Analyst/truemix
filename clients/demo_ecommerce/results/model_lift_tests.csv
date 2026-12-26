@@ -1,0 +1,13 @@
+model,target,test_id,campaign,measure,roi,roi_low,roi_high
+regression,revenue,LT-001,Search_Brand,"result lost while off, in the test weeks, per $ not spent",0.5613391280347271,-0.0018981273513649644,1.1245763834208191
+regression,revenue,LT-002,Retargeting_DPA,"result lost while off, in the test weeks, per $ not spent",1.1557512320839682,0.7205289065725063,1.5909735575954302
+ridge,revenue,LT-001,Search_Brand,"result lost while off, in the test weeks, per $ not spent",0.4211597369485494,0.12243505210304359,2.085525342111844
+ridge,revenue,LT-002,Retargeting_DPA,"result lost while off, in the test weeks, per $ not spent",1.3030704085929026,0.6168149740042947,3.097652005351475
+pymc_mmm,revenue,LT-001,Search_Brand,"result lost while off, in the test weeks, per $ not spent",2.5077522211067125,1.6463271086134823,3.379815347772116
+pymc_mmm,revenue,LT-002,Retargeting_DPA,"result lost while off, in the test weeks, per $ not spent",2.6696772299323,0.7448829706654311,5.58275507700152
+pymc_mmm_uncalibrated,revenue,LT-001,Search_Brand,"result lost while off, in the test weeks, per $ not spent",0.801285690126674,0.20440379004067466,2.563711219636946
+pymc_mmm_uncalibrated,revenue,LT-002,Retargeting_DPA,"result lost while off, in the test weeks, per $ not spent",2.886482367476142,0.8522167662716379,5.709161521699985
+meridian_mmm,revenue,LT-001,Search_Brand,"result lost while off, in the test weeks, per $ not spent",3.1719555096561773,2.492985309266273,3.8742360400221805
+meridian_mmm,revenue,LT-002,Retargeting_DPA,"result lost while off, in the test weeks, per $ not spent",2.761420206574842,0.9289340199450162,5.024937105496017
+meridian_mmm_uncalibrated,revenue,LT-001,Search_Brand,"result lost while off, in the test weeks, per $ not spent",0.8382200692626693,0.20985660318110552,2.667371840705456
+meridian_mmm_uncalibrated,revenue,LT-002,Retargeting_DPA,"result lost while off, in the test weeks, per $ not spent",3.0733039962984248,1.1334230937752785,5.3107823815201165

@@ -1,0 +1,166 @@
+{
+  "about": "TrueMix's marketing dictionary (2026-12-20). Maps the words marketers use to the figures TrueMix has, so typed questions find the right answer without AI (src/copilot/understand.py). Also the glossary shown in the app. Edit freely: terms are matched as whole words, lower case, punctuation ignored; longer phrases win over shorter ones.",
+
+  "concepts": {
+    "average_return": {
+      "label": "Return per $1 (average)",
+      "means": "The extra revenue each $1 of ads has brought back on average, compared with spending nothing on that channel. Only sales the ads caused count.",
+      "terms": ["roi", "return on investment", "return", "returns", "roas", "return on ad spend", "payback", "pay back", "worth it", "pay off", "pays off", "efficiency", "efficient", "performance", "performing", "perform", "working", "does it work"],
+      "note": "Platforms' ROAS counts every sale their ads touched, including people who would have bought anyway. TrueMix's return per $1 counts only the extra sales, so it is usually lower."
+    },
+    "next_dollar": {
+      "label": "What the next $1 brings back (marginal return)",
+      "means": "The revenue one more dollar would bring at today's spend. It falls as a channel nears its limit, so it is usually below the average return. Budget moves depend on this figure.",
+      "terms": ["marginal roi", "mroi", "marginal roas", "mroas", "marginal return", "incremental roas", "iroas", "incremental roi", "next dollar", "next $", "extra dollar", "additional dollar", "one more dollar", "next 1", "marginal"]
+    },
+    "saturation": {
+      "label": "Saturation point",
+      "means": "The spend level where an extra dollar brings back almost nothing: the channel is maxed out. Often beyond anything the business has spent, where the models can only guess.",
+      "terms": ["saturation", "saturate", "saturates", "saturated", "saturating", "diminishing returns", "diminishing", "headroom", "ceiling", "maxed out", "max out", "maxing out", "plateau", "plateaus", "capacity", "limit", "limits", "cap", "deteriorate", "deteriorates", "tapers off", "flattens", "stop working", "stops working", "stop doing anything", "room to grow", "how far can i push", "how much more"]
+    },
+    "break_even": {
+      "label": "Break-even point",
+      "means": "The spend level where the next $1 starts bringing back less than your break-even ($1 divided by your profit margin). Below it, extra money pays for itself; above it, it doesn't.",
+      "terms": ["break even", "breakeven", "break-even", "point of no return", "how much more can i spend", "how much more can we spend", "how much more should i spend", "how much more should we spend", "how much more to spend", "stops paying", "stop paying", "stops paying back", "stop paying back", "margin"]
+    },
+    "pays_back": {
+      "label": "Paying for itself",
+      "means": "Whether the money already spent on a channel came back above your break-even: its average return per $1 compared with the break-even line ($1 divided by your profit margin). A channel can pay for itself overall while the next $1 on it doesn't.",
+      "terms": ["did we break even", "did we breakeven", "did it break even", "did it breakeven", "do we break even", "does it break even", "are we breaking even", "is it breaking even", "breaking even", "broke even", "break even overall", "profitable", "unprofitable", "profitability", "profit", "making money", "make money", "makes money", "losing money", "lose money", "loses money", "paying for itself", "pays for itself", "pay for itself", "paid for itself", "worth the money", "in the red", "in the black"]
+    },
+    "carry_over": {
+      "label": "Carry-over (adstock)",
+      "means": "How long an ad keeps working after it runs: some people buy days or weeks later. Measured by the models as how fast the effect fades.",
+      "terms": ["adstock", "ad stock", "carry over", "carryover", "carry-over", "decay", "lag", "lagged", "delayed effect", "delay", "half life", "halflife", "wear off", "wears off", "long term", "long-term", "lasting", "keep working", "keeps working", "how long"]
+    },
+    "contribution": {
+      "label": "Revenue driven by a channel",
+      "means": "The extra revenue a channel brings each month: what you would lose if you switched it off (carry-over from earlier spend aside).",
+      "terms": ["contribution", "contributes", "incremental revenue", "incremental sales", "incrementality of", "drive", "drives", "driven", "bring in", "brings in", "generate", "generates", "revenue from", "sales from", "switch off", "switched off", "turn off", "turned off", "pause", "paused", "stop", "go dark", "lose", "without it", "impact of", "value of"]
+    },
+    "baseline": {
+      "label": "Baseline (sales without ads)",
+      "means": "The sales you would have without any of the ads TrueMix measures: brand strength, word of mouth, organic search, seasons and trend.",
+      "terms": ["baseline", "base sales", "organic", "without ads", "without any ads", "no ads", "natural demand", "brand equity", "unpaid", "non paid", "would happen anyway"]
+    },
+    "promotions": {
+      "label": "Promotions",
+      "means": "Sales and discounts. TrueMix counts their effect separately, so ads aren't credited for promotion spikes.",
+      "terms": ["promotion", "promotions", "promo", "promos", "discount", "discounts", "sale event", "sales event", "black friday", "cyber monday", "offer", "offers", "coupon", "coupons", "markdown", "markdowns"]
+    },
+    "lift_test": {
+      "label": "Lift test (incrementality test)",
+      "means": "An experiment: ads are switched off (a holdout) or changed (a budget test) for part of the audience or regions, and the difference is measured. The strongest evidence there is.",
+      "terms": ["lift test", "lift tests", "lift study", "conversion lift", "brand lift", "incrementality", "incrementality test", "holdout", "hold out", "geo test", "geo experiment", "geolift", "matched market", "ab test", "a b test", "experiment", "experiments", "test", "tests"]
+    },
+    "test_next": {
+      "label": "Which test to run",
+      "means": "TrueMix's test plan: one runnable test per channel, most useful first, scheduled around holidays.",
+      "terms": ["which test", "what test", "test plan", "run a test", "next test", "validate", "prove", "settle", "find out", "confirm"]
+    },
+    "platform_claim": {
+      "label": "The platform's own number",
+      "means": "What Google, Meta or TikTok report for their own ads. They count every sale their ads touched, so they over-claim; TrueMix doesn't use it.",
+      "terms": ["platform reported", "platform says", "in platform", "in-platform", "ads manager", "google says", "meta says", "facebook says", "tiktok says", "reported roas", "attributed", "attribution", "last click", "last-click", "pixel", "claims", "claim", "over credit", "over credited", "overclaim", "overclaims", "over claim", "over claims", "overclaiming", "over claiming", "claiming", "inflated", "reported", "reports", "report", "is it real", "real"]
+    },
+    "advice": {
+      "label": "Spend more or less?",
+      "means": "TrueMix's answer per channel: room to grow (try up to +10%), keep as is, consider trimming (up to 10%), or don't move money yet.",
+      "terms": ["should i", "should we", "increase", "decrease", "raise", "lower", "more", "less", "scale", "scale up", "scale down", "cut", "cuts", "trim", "reduce", "boost", "double", "pull back", "spend more", "spend less", "invest more", "invest less", "keep", "what to do", "recommend", "recommendation", "advice", "optimise", "optimize"]
+    },
+    "budget_extra": {
+      "label": "Where extra budget goes",
+      "means": "The budget planner: shifting money between channels within the same total, or adding money, with the models' range of outcomes.",
+      "terms": ["extra budget", "more budget", "additional budget", "budget increase", "bigger budget", "new budget", "where to put", "where should i put", "where would", "allocate", "allocation", "reallocate", "shift budget", "move budget", "move money", "media mix", "budget split", "mix", "optimal budget", "best use of"]
+    },
+    "ranking": {
+      "label": "Comparing channels",
+      "means": "Which channels are worth it. TrueMix only puts channels in order where the models' ranges don't overlap.",
+      "terms": ["best channel", "worst channel", "best channels", "worst channels", "rank", "ranking", "top channel", "top channels", "compare channels", "which channel", "which channels", "most efficient", "least efficient", "best performing", "worst performing", "winners", "losers"]
+    },
+    "trust": {
+      "label": "How sure TrueMix is",
+      "means": "The traffic lights and ranges: whether the data and the models give a clear answer for each channel.",
+      "terms": ["trust", "confident", "confidence", "reliable", "reliability", "uncertain", "uncertainty", "sure", "accurate", "accuracy", "range", "ranges", "error", "error bars", "believe", "credible", "how good"]
+    },
+    "changes": {
+      "label": "What changed",
+      "means": "Differences since the last refresh: new data, advice that moved, models re-run.",
+      "terms": ["changed", "change since", "changes", "what changed", "last refresh", "since last", "new data", "update", "updated", "what's new", "whats new", "difference since"]
+    },
+    "data_quality": {
+      "label": "Data quality",
+      "means": "The checks on your files: duplicates, missing days, negative spend, spikes, files not recognised, and the decisions made about them.",
+      "terms": ["data quality", "data issue", "data issues", "missing data", "missing days", "duplicates", "duplicate", "broken data", "bad data", "data problem", "data problems", "tracking issue", "tracking", "data ok", "data okay", "data clean"]
+    },
+    "why": {
+      "label": "Why",
+      "means": "The reasons behind an answer.",
+      "terms": ["why", "reason", "reasons", "explain", "explanation", "how come", "because"]
+    },
+    "cost_per": {
+      "label": "Cost per extra result",
+      "means": "What one extra order (or lead) costs in ad spend: $1 divided by the orders each $1 brings. Meaningful when the target is orders rather than revenue.",
+      "terms": ["cpa", "cost per acquisition", "cac", "customer acquisition cost", "cost per order", "cost per conversion", "cost per purchase", "cost per sale", "cpo"]
+    },
+    "definition": {
+      "label": "What a term means",
+      "means": "A plain-English definition from this dictionary.",
+      "terms": ["what is", "what's", "whats", "what does", "what do you mean", "meaning", "mean", "means", "define", "definition", "stand for"]
+    }
+  },
+
+  "channels": {
+    "about": "Words people use for channels. 'platform' aliases pick every campaign on that platform; 'word' aliases are matched against the words in campaign names (Search_NonBrand -> search, nonbrand).",
+    "platform": {
+      "google_ads": ["google", "google ads", "adwords", "gads"],
+      "meta_ads": ["meta", "facebook", "fb", "instagram", "insta", "ig", "meta ads", "facebook ads"],
+      "tiktok_ads": ["tiktok", "tik tok", "tt"]
+    },
+    "word": {
+      "brand": ["brand", "branded", "brand search", "brand terms", "brand keywords", "own brand"],
+      "nonbrand": ["nonbrand", "non brand", "non-brand", "nonbranded", "non branded", "generic", "generic search", "category search"],
+      "search": ["search", "ppc", "sem", "paid search"],
+      "pmax": ["pmax", "performance max", "perf max"],
+      "shopping": ["shopping", "pla", "product listing ads", "google shopping"],
+      "youtube": ["youtube", "yt", "you tube", "video", "videos"],
+      "retargeting": ["retargeting", "remarketing", "retarget", "re-targeting", "dpa", "dynamic product ads", "catalog ads", "catalogue ads"],
+      "prospecting": ["prospecting", "acquisition", "cold audience", "cold audiences", "broad", "new customers"],
+      "awareness": ["awareness", "upper funnel", "top of funnel", "tofu"],
+      "spark": ["spark", "spark ads"]
+    }
+  },
+
+  "questions": [
+    {"id": "advice", "level": "channel", "text": "Should I spend more or less on {channel}?", "concepts": {"advice": 2}},
+    {"id": "why", "level": "channel", "text": "Why does {channel} get this advice?", "concepts": {"why": 3, "advice": 1}},
+    {"id": "return", "level": "channel", "text": "What does each $1 on {channel} bring back?", "concepts": {"average_return": 2, "next_dollar": 2, "cost_per": 2}},
+    {"id": "pays_back", "level": "channel", "text": "Is {channel} paying for itself?", "concepts": {"pays_back": 3, "average_return": 1, "break_even": 1}},
+    {"id": "break_even", "level": "channel", "text": "How much more can I spend on {channel} before it stops paying back?", "concepts": {"break_even": 3, "saturation": 2, "next_dollar": 1}},
+    {"id": "saturation", "level": "channel", "text": "When does extra spend on {channel} stop doing anything?", "concepts": {"saturation": 3, "break_even": 1}},
+    {"id": "contribution", "level": "channel", "text": "What does {channel} bring in each month, and what would I lose if I switched it off?", "concepts": {"contribution": 3, "average_return": 1}},
+    {"id": "carry_over", "level": "channel", "text": "How long does {channel} keep working after the ads run?", "concepts": {"carry_over": 3}},
+    {"id": "platform_claim", "level": "channel", "text": "Is the platform's own number for {channel} right?", "concepts": {"platform_claim": 3, "average_return": 1}},
+    {"id": "next_test", "level": "channel", "text": "Which test would settle {channel}, and when?", "concepts": {"test_next": 3, "lift_test": 2}},
+    {"id": "extra_budget", "level": "business", "text": "Where would extra budget do most good?", "concepts": {"budget_extra": 3, "advice": 1}},
+    {"id": "ranking", "level": "business", "text": "Which channels are worth it?", "concepts": {"ranking": 3, "average_return": 1}},
+    {"id": "baseline", "level": "business", "text": "How much of my sales would happen without any ads?", "concepts": {"baseline": 3}},
+    {"id": "promotions", "level": "business", "text": "What did my promotions add?", "concepts": {"promotions": 3}},
+    {"id": "changes", "level": "business", "text": "What changed since the last refresh?", "concepts": {"changes": 3}},
+    {"id": "trust", "level": "business", "text": "Can I trust these numbers?", "concepts": {"trust": 3}},
+    {"id": "data_quality", "level": "business", "text": "Is my data okay?", "concepts": {"data_quality": 3}},
+    {"id": "define", "level": "term", "text": "What does '{term}' mean?", "concepts": {"definition": 3}}
+  ],
+
+  "not_yet": {
+    "about": "Questions TrueMix can't answer yet, with the reason it gives. Checked before the questions.",
+    "topics": {
+      "forecast": {"terms": ["forecast", "predict", "prediction", "next month", "next quarter", "next year", "projection", "project sales", "expected sales"], "reason": "Sales forecasts aren't built yet."},
+      "creative": {"terms": ["creative", "creatives", "ad copy", "copy", "headline", "image", "banner", "thumbnail"], "reason": "TrueMix sees spend per campaign, not individual ads or creatives."},
+      "keywords": {"terms": ["keyword", "keywords", "search term", "search terms", "bid", "bids", "bidding", "cpc", "cost per click"], "reason": "TrueMix works at campaign level, not keyword or bid level."},
+      "audiences": {"terms": ["audience", "audiences", "targeting", "lookalike", "demographic", "demographics", "age group", "gender"], "reason": "TrueMix sees spend per campaign, not audiences or targeting."},
+      "competitors": {"terms": ["competitor", "competitors", "competition", "market share", "share of voice"], "reason": "TrueMix has no competitor data."},
+      "customers": {"terms": ["ltv", "lifetime value", "clv", "retention", "churn", "repeat customers", "cohort"], "reason": "TrueMix measures sales, not customer lifetime value or retention (yet)."}
+    }
+  }
+}

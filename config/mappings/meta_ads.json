@@ -1,0 +1,24 @@
+{
+  "platform": "meta_ads",
+  "kind": "ads",
+  "file_name_hints": [
+    "meta",
+    "facebook"
+  ],
+  "date_format": "%m/%d/%Y",
+  "columns": {
+    "Reporting starts": "date",
+    "Campaign name": "campaign",
+    "Amount spent (USD)": "spend",
+    "Impressions": "impressions",
+    "Link clicks": "clicks",
+    "Purchases": "conversions",
+    "Purchases conversion value": "conv_value",
+    "Currency": "currency"
+  },
+  "optional_columns": [
+    "Purchases",
+    "Purchases conversion value",
+    "Currency"
+  ]
+}

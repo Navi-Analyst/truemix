@@ -1,0 +1,6 @@
+# Store data and config files with Linux line endings (one character per line end),
+# so the same data looks identical on Windows, GitHub and the hosting server.
+*.csv  text eol=lf
+*.json text eol=lf
+# Windows launchers need Windows line endings
+*.bat text eol=crlf

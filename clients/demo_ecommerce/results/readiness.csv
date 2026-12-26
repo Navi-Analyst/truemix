@@ -1,0 +1,13 @@
+target,check,severity,status,rows,example,fix,what_it_checks
+revenue,Sales days missing,fail,pass,0,,,Every day in the window has revenue
+revenue,Weeks with no ad data,fail,pass,0,,,Every week has data from at least one ad platform
+revenue,Spend at zero while ads ran,fail,pass,0,,,No campaign shows $0 spend for 7+ days while still delivering
+revenue,"Sales at zero, visits continue",fail,pass,0,,,No 3+ days in a row of 0 revenue while the site has visits
+revenue,Amounts not converted,fail,pass,0,,,Every amount is in the reporting currency
+revenue,Duplicate rows,fail,pass,0,,,Each day and campaign appears once
+revenue,Recent days left out,warn,pass,0,,,"The newest days are complete (pulled after the day ended, sales no longer coming in)"
+revenue,Short history,warn,pass,0,,,At least 52 weeks of data
+revenue,Spend barely varies,warn,warn,4,PMax Shopping: moves only about 26% week to week; Prospecting Broad: moves only about 25% week to week; Search Brand: moves only about 24% week to week; Search NonBrand: moves only about 28% week to week,"Spend that hardly changes leaves the models little to learn from, so their answers lean more on assumptions. Vary it on purpose (e.g. a budget test: Experiments page) to get a clear answer.",Each main campaign's weekly spend moves enough to learn from
+revenue,Channels move together,warn,pass,0,,,No two main campaigns' weekly spend moves in lockstep
+revenue,Sales look like platform conversions,warn,pass,0,,,"Your revenue figures come from your own site, not from the ad platforms"
+revenue,Promotions to confirm,warn,pass,0,,,Every week that looks like an unrecorded sale (or a sale that didn't run) is confirmed

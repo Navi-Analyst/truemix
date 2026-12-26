@@ -1,0 +1,10 @@
+check,status,issues,what_it_checks,kept
+File structure,pass,0,Files and columns match the mapping,0
+Currency and units,pass,0,"Every amount is in the reporting currency, in whole units (not micros)",0
+Duplicate rows,pass,0,Each campaign appears once per day,0
+Missing dates,pass,0,No gaps in the middle of the data,0
+Negative values,pass,0,"Spend, clicks, revenue etc. are never below 0",0
+Clicks > impressions,pass,0,Clicks never exceed impressions,0
+Spend spikes,pass,0,No day over 5x typical spend,1
+Events,pass,0,"Promotions etc.: no repeats, sensible values, inside the data's dates",0
+Lift tests,pass,0,"Experiments: known campaign and target, valid dates, spend and error above 0, test type given",0

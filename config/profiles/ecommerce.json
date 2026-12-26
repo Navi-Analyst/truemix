@@ -1,0 +1,178 @@
+{
+  "profile": "ecommerce",
+  "description": "Online store: ads drive site revenue tracked in GA4.",
+  "targets": {
+    "revenue": {
+      "column": "revenue",
+      "result_name": "revenue",
+      "is_money": true
+    },
+    "transactions": {
+      "column": "transactions",
+      "result_name": "transaction",
+      "is_money": false
+    }
+  },
+  "default_target": "revenue",
+  "holidays": [
+    {
+      "name": "black_friday_week",
+      "month": 11,
+      "first_day": 22,
+      "last_day": 30
+    },
+    {
+      "name": "christmas_shopping",
+      "month": 12,
+      "first_day": 1,
+      "last_day": 23
+    }
+  ],
+  "channel_types": {
+    "why": "Each campaign gets a channel type from its name (first matching keyword), else from its platform. The type picks the curve-shape preference below. Shared with campaign grouping (roadmap 3c).",
+    "keyword_rules": [
+      [
+        "brand",
+        "paid_search"
+      ],
+      [
+        "search",
+        "paid_search"
+      ],
+      [
+        "shopping",
+        "shopping"
+      ],
+      [
+        "pmax",
+        "shopping"
+      ],
+      [
+        "retarget",
+        "retargeting"
+      ],
+      [
+        "remarket",
+        "retargeting"
+      ],
+      [
+        "dpa",
+        "retargeting"
+      ],
+      [
+        "youtube",
+        "paid_video"
+      ],
+      [
+        "video",
+        "paid_video"
+      ],
+      [
+        "prospect",
+        "prospecting"
+      ],
+      [
+        "broad",
+        "prospecting"
+      ],
+      [
+        "awareness",
+        "awareness"
+      ],
+      [
+        "reach",
+        "awareness"
+      ],
+      [
+        "display",
+        "display"
+      ]
+    ],
+    "platform_defaults": {
+      "google_ads": "paid_search",
+      "meta_ads": "prospecting",
+      "tiktok_ads": "awareness",
+      "tv": "tv"
+    },
+    "shape_group": {
+      "paid_search": "concave",
+      "shopping": "concave",
+      "retargeting": "concave",
+      "paid_video": "s_allowed",
+      "awareness": "s_allowed",
+      "prospecting": "s_allowed",
+      "tv": "s_allowed",
+      "display": "s_allowed"
+    }
+  },
+  "model3_priors": {
+    "frozen": "2026-11-30, before Model 3's first full run (statistics review #10). Change only with a written reason in CLAUDE.md.",
+    "roi": {
+      "distribution": "LogNormal",
+      "mu": 0.2,
+      "sigma": 0.9,
+      "why": "Average ROI: median 1.22, 90% range 0.28-5.3. Google Meridian's default ROI prior, so Models 3 and 4 start from the same belief; not tuned to the demo truth. Converted per campaign to the library's effect-size parameter; the prior predictive check confirms the conversion."
+    },
+    "hill_slope": {
+      "concave": {
+        "distribution": "LogNormal",
+        "median": 0.9,
+        "sigma": 0.25,
+        "why": "Search, shopping, retargeting mostly catch people already looking: each extra dollar works a bit less (90% range 0.60-1.36; below 1 = concave everywhere, a mild S allowed)."
+      },
+      "s_allowed": {
+        "distribution": "LogNormal",
+        "median": 1.3,
+        "sigma": 0.4,
+        "why": "Video, awareness, prospecting can need some spend before they work: S-shapes allowed (90% range 0.67-2.5)."
+      },
+      "neutral": {
+        "distribution": "LogNormal",
+        "median": 1.0,
+        "sigma": 0.4,
+        "why": "Used for every campaign in the sensitivity run that checks how much the shape rule matters."
+      }
+    },
+    "half_point": {
+      "distribution": "LogNormal",
+      "median": 1.0,
+      "sigma": 0.5,
+      "unit": "x the campaign's average carried-over spend",
+      "why": "Where a campaign reaches half its maximum effect (90% range 0.44-2.3x average). Separates 'big effect, saturates early' from 'small effect, almost linear'."
+    },
+    "adstock_weekly": {
+      "distribution": "Beta",
+      "alpha": 1,
+      "beta": 3,
+      "max_weeks": 4,
+      "max_weeks_tv": 8,
+      "normalize": true,
+      "why": "Weekly carry-over (90% range 0.02-0.63; daily decays of 0.1-0.6 mean 0.02-0.26 a week). 4 weeks of carry-over; 8 only for TV or offline media. Normalised so lift tests compare correctly."
+    },
+    "controls": {
+      "distribution": "Normal",
+      "mu": 0,
+      "sigma": 0.2,
+      "why": "On scaled data (1.0 = the best week): each control (trend, season, holidays) can move weekly revenue by up to about +/-20-40% of the best week. Changed 2026-12-12 from sigma 1 (owner's decision): the prior predictive check showed sigma 1 let simulated revenue swing from -3x to 5.5x the best week. Caught before any fit; no answer key used."
+    },
+    "promotion": {
+      "distribution": "HalfNormal",
+      "sigma": 1,
+      "why": "A sale can only add sales, never remove them."
+    },
+    "intercept": {
+      "positive": true,
+      "time_varying": false,
+      "why": "A positive baseline; a time-varying baseline is off because it can soak up the ads' effect."
+    },
+    "noise": {
+      "distribution": "HalfNormal",
+      "sigma": 0.2,
+      "why": "Week-to-week noise on scaled data, up to about 20% of the best week. Added 2026-12-12 (owner's decision); the library default (sigma 2) failed the same prior check."
+    },
+    "changes_after_freeze": [
+      "2026-12-13: built the frozen '8 weeks only for TV or offline media' rule (max_weeks_tv) and added the TV channel type, before any benchmark run. No prior value changed; clients without TV are unaffected.",
+      "2026-12-12: controls sigma 1 -> 0.2 and noise sigma 2 -> 0.2, after the prior predictive check (before any fit, no answer key used). Owner approved."
+    ]
+  }
+}

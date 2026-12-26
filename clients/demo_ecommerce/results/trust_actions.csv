@@ -1,0 +1,3 @@
+target,rank,action,channel,why,kind,score
+revenue,1,Run a lift test on Prospecting_Broad (24% of ad spend).,Prospecting_Broad,The models are unsure about this channel: the true return could be much higher or lower than their estimate.,lift_test,0.74
+revenue,2,Run a budget test on Prospecting_Broad: raise or cut it by about 30% for 4-6 weeks.,Prospecting_Broad,"Weekly spend changes little (it varies by 25% of its average), so the data struggle to show what each dollar does.",budget_test,0.64

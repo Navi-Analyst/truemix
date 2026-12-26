@@ -1,0 +1,29 @@
+{
+  "platform": "lift_tests",
+  "kind": "lift_tests",
+  "file_name_hints": [
+    "lift",
+    "experiment",
+    "incrementality"
+  ],
+  "date_format": "%Y-%m-%d",
+  "columns": {
+    "Study ID": "test_id",
+    "Platform": "platform",
+    "Campaign": "campaign",
+    "Start date": "start_date",
+    "End date": "end_date",
+    "KPI": "target",
+    "Test type": "test_type",
+    "Spend during study": "spend_in_test",
+    "Spend change": "spend_change",
+    "Incremental value": "incremental_result",
+    "Std. error": "standard_error",
+    "Method": "method"
+  },
+  "optional_columns": [
+    "Test type",
+    "Spend change"
+  ],
+  "note": "Test type: 'holdout' or 'budget change'. If blank, TrueMix suggests one from the Method text and asks you to confirm. Spend change: needed for budget-change tests; for holdouts it is filled in automatically (minus the spend the test removed)."
+}

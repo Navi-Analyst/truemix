@@ -1,0 +1,9 @@
+model,target,data_version,train_start,train_end,holdout_mape,r2,calibrated_on,holdout_days,candidates_tried,models_kept,median_rssd,grain,seed,target_accept,runtime_min,peak_memory_mb,rhat_max,ess_bulk_min,ess_tail_min,divergences,bfmi_min,max_treedepth_share,derived_rhat_max,derived_ess_min,run,chains,draws_per_chain,bfmi_note,library_version,candidates_valid
+regression,transactions,c95f8a0f,2024-11-25,2026-11-24,0.0324797403063879,0.9643507585479528,,90,,,,daily,,,,,,,,,,,,,,,,,,
+ridge,transactions,c95f8a0f,2024-11-25,2026-11-24,0.0330398942345721,0.9645027473280388,,90,6000.0,57.0,0.18317990301580184,daily,,,,,,,,,,,,,,,,,,
+regression,revenue,c95f8a0f,2024-11-25,2026-11-24,0.03237511867400717,0.9643533597398598,,90,,,,daily,,,,,,,,,,,,,,,,,,
+ridge,revenue,c95f8a0f,2024-11-25,2026-11-24,0.03296094614151728,0.9644899279168153,,90,6000.0,57.0,0.18472810398174572,daily,,,,,,,,,,,,,,,,,,5739.0
+pymc_mmm,revenue,c95f8a0f,2024-11-25,2026-11-16,0.015790588221170722,0.9898665153781869,LT-001,91,,,,weekly,20261212.0,0.9,0.29,538.0,1.0065,649.0811,840.965,0.0,0.8387,0.0,1.0036,1220.4464,,,1000.0,,,
+pymc_mmm_uncalibrated,revenue,c95f8a0f,2024-11-25,2026-11-16,0.01569714409323003,0.9900291223454333,,91,,,,weekly,20261212.0,0.9,0.28,533.0,1.006,608.2037,460.4426,0.0,0.8143,0.0,1.0031,759.5761,,,1000.0,,,
+meridian_mmm,revenue,c95f8a0f,2024-11-25,2026-11-16,0.015349645487382805,0.9887200949012538,LT-001,91,,,,weekly,20261218.0,0.9,1.43,1269.0,1.0,2012.0,1396.0,0.0,,0.0,1.0038,1845.5662,full,4.0,1000.0,not available in Meridian (no energy statistic saved),google-meridian 2.3.0,
+meridian_mmm_uncalibrated,revenue,c95f8a0f,2024-11-25,2026-11-16,0.015365418592560538,0.9889946742899031,,91,,,,weekly,20261218.0,0.9,1.21,1308.0,1.0,2015.0,1238.0,0.0,,0.0,1.0041,1880.9973,full,4.0,1000.0,not available in Meridian (no energy statistic saved),google-meridian 2.3.0,

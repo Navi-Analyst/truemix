@@ -1,0 +1,11 @@
+{
+  "why": "Budget planner limits for the e-commerce profile. Kept apart from the profile file so changing a limit never marks the model results as out of date. A client overrides any of them in settings.json, e.g. {\"guardrails\": {\"max_change\": 0.2, \"campaigns\": {\"Direct_Mail\": {\"lock\": true}, \"Search_Brand\": {\"max_increase\": 0.2, \"max_decrease\": 0.05}}}}.",
+  "max_change": 0.10,
+  "max_share": 0.60,
+  "floors": {},
+  "campaigns": {},
+  "stay_within_spend_seen": true,
+  "lock_dont_move_yet": true,
+  "move_only_when_sure": false,
+  "voters": ["regression", "ridge", "pymc_mmm"]
+}

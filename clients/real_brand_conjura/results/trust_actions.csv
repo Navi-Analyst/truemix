@@ -1,0 +1,2 @@
+target,rank,action,channel,why,kind,score
+revenue,1,Run your first lift test on Google_PMax (79% of ad spend).,Google_PMax,"The data told the model little about this channel, so its answer is mostly an assumption (its range is 76% as wide as the starting assumption's). The models give different answers: each extra $1 brings back $0.41 to $4.67, and they clearly disagree. The models are unsure about this channel: the true return could be much higher or lower than their estimate.",lift_test,0.99

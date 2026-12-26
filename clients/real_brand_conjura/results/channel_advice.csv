@@ -1,0 +1,4 @@
+target,campaign,platform,verdict,headline,why,next_dollar,spend_share,light
+revenue,Google_PMax,google_ads,wait,Don't move money yet,"The models give different answers: each extra $1 brings back $0.41 to $4.67, and they clearly disagree. What would settle it: run your first lift test on Google_PMax (79% of ad spend).",4.220897968291267,0.792,red
+revenue,Google_Search,google_ads,wait,Don't move money yet,"The models give different answers: each extra $1 brings back $0.97 to $12.35, and they clearly disagree.",8.70681923835283,0.109,red
+revenue,Google_Shopping,google_ads,paused,Paused: no advice,No spend in the last 13 weeks.,,0.099,amber

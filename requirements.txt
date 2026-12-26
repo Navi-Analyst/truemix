@@ -1,0 +1,8 @@
+# What the TrueMix app needs to run (this is also what Streamlit Cloud installs).
+# Keep it small: only libraries the app's code imports, at the exact versions we test with.
+# Each library's own helpers are chosen by pip for the system it's installed on (Windows or Linux).
+# Development tools:  requirements-dev.txt      Heavy models (PyMC, Meridian):  requirements-models.txt
+streamlit==1.67.0
+pandas==3.1.1
+numpy==2.5.5
+plotly==7.2.0

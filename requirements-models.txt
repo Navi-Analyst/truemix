@@ -1,0 +1,9 @@
+# Heavy modelling libraries for the Bayesian models. Installed on your PC (or in Google Colab),
+# NEVER on the hosted app: the app only reads the results these models save.
+# Install:  pip install -r requirements-models.txt
+-r requirements.txt
+# Model 3: PyMC-Marketing (brings PyMC 6.4, PyTensor, ArviZ). Released 2026-11-18; added 2026-12-12.
+pymc-marketing==1.5.0
+# Fast sampler engine: no C++ compiler needed on Windows (PyTensor's own engine is slow without one).
+nutpie==0.16.11
+# Model 4 (Google Meridian) later.

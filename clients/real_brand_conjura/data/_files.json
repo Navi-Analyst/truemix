@@ -1,0 +1,17 @@
+{
+ "5e238598f8acee7f": {
+  "file": "promotions_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:14"
+ },
+ "6922617c7bf8f9e8": {
+  "file": "analytics_sales_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:14"
+ },
+ "8b612825a38d3450": {
+  "file": "google_ads_export.csv",
+  "how": "first_seen",
+  "pulled_at": "2026-12-22 06:28:14"
+ }
+}

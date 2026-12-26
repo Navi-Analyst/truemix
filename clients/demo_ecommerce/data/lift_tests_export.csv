@@ -1,0 +1,3 @@
+Study ID,Platform,Campaign,Start date,End date,KPI,Test type,Spend during study,Spend change,Incremental value,Std. error,Method
+LT-001,google_ads,Search_Brand,2026-03-02,2026-03-29,revenue,Holdout,13614.37,-13614.37,46770.15,5452.62,conversion lift (10% audience holdout)
+LT-002,meta_ads,Retargeting_DPA,2026-05-04,2026-05-31,revenue,,20265.1,,52053.23,5776.3,conversion lift (10% audience holdout)

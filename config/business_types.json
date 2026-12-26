@@ -1,0 +1,79 @@
+{
+  "about": "Business types for the 'Value of a new customer' calculator (Business settings page). Each type lists the questions it asks, with example values. 'role' marks the uncertain inputs: 'stay' (how long a customer stays) is varied 25% down / up for the cautious / hopeful case, 'loss' (credit losses, claims) 25% up / down. The arithmetic is in src/core/lifetime.py; edit labels, help and example values here without touching code.",
+  "range": {"stay": 0.25, "loss": 0.25},
+  "types": {
+    "shop_once": {
+      "label": "Online shop: mostly one-off orders",
+      "customer": "order",
+      "used": "Today's advice already works this way: break-even is $1 divided by your profit margin (set above).",
+      "inputs": [
+        {"key": "order_value", "label": "Average order value ($)", "default": 80, "min": 1, "step": 5},
+        {"key": "margin", "label": "Profit margin (%)", "help": "After product cost, shipping, payment fees and returns.", "default": 40, "min": 1, "max": 100, "step": 1}
+      ]
+    },
+    "shop_repeat": {
+      "label": "Online shop: customers come back",
+      "customer": "new customer",
+      "inputs": [
+        {"key": "order_value", "label": "Average order value ($)", "default": 80, "min": 1, "step": 5},
+        {"key": "margin", "label": "Profit margin (%)", "help": "After product cost, shipping, payment fees and returns.", "default": 40, "min": 1, "max": 100, "step": 1},
+        {"key": "orders_per_year", "label": "Orders per customer per year", "default": 2.5, "min": 0.1, "step": 0.5},
+        {"key": "years", "label": "Years a customer keeps buying", "default": 3, "min": 0.1, "step": 0.5, "role": "stay"},
+        {"key": "discount", "label": "Yearly discount rate (%)", "help": "How much less a dollar next year is worth to you than a dollar today (your cost of money). 8-10% is common.", "default": 8, "min": 0, "max": 50, "step": 1}
+      ]
+    },
+    "subscription": {
+      "label": "Subscription",
+      "customer": "new subscriber",
+      "inputs": [
+        {"key": "monthly_price", "label": "Monthly price ($)", "default": 30, "min": 1, "step": 1},
+        {"key": "margin", "label": "Profit margin (%)", "help": "What's left of each month's price after the cost of serving the subscriber.", "default": 70, "min": 1, "max": 100, "step": 1},
+        {"key": "months", "label": "Months a subscriber stays, on average", "help": "1 divided by the monthly cancellation rate: 5% cancelling a month means about 20 months.", "default": 18, "min": 1, "step": 1, "role": "stay"},
+        {"key": "discount", "label": "Yearly discount rate (%)", "help": "How much less a dollar next year is worth to you than a dollar today (your cost of money). 8-10% is common.", "default": 8, "min": 0, "max": 50, "step": 1}
+      ]
+    },
+    "loans": {
+      "label": "Loans (personal, auto, mortgage)",
+      "customer": "funded loan",
+      "inputs": [
+        {"key": "amount", "label": "Average loan amount ($)", "default": 15000, "min": 100, "step": 1000},
+        {"key": "rate", "label": "Interest rate the borrower pays (%)", "default": 12, "min": 0, "max": 60, "step": 0.5},
+        {"key": "funding", "label": "Your cost of funds (%)", "help": "What the money you lend costs you.", "default": 5, "min": 0, "max": 30, "step": 0.5},
+        {"key": "balance_share", "label": "Average balance, as % of the loan", "help": "A loan that is paid down evenly averages about half of what was lent.", "default": 55, "min": 1, "max": 100, "step": 5},
+        {"key": "years", "label": "Years the loan stays on the books", "help": "Usually shorter than the term, because many loans are repaid early.", "default": 3, "min": 0.1, "step": 0.5, "role": "stay"},
+        {"key": "loss", "label": "Expected credit losses over the loan's life (% of the loan)", "default": 4, "min": 0, "max": 100, "step": 0.5, "role": "loss"},
+        {"key": "fees", "label": "Fees at the start ($)", "default": 300, "min": 0, "step": 50},
+        {"key": "servicing", "label": "Cost of servicing the loan, per year ($)", "default": 100, "min": 0, "step": 25},
+        {"key": "discount", "label": "Yearly discount rate (%)", "help": "How much less a dollar next year is worth to you than a dollar today (your cost of money).", "default": 8, "min": 0, "max": 50, "step": 1}
+      ]
+    },
+    "cards": {
+      "label": "Credit cards",
+      "customer": "new active card",
+      "inputs": [
+        {"key": "balance", "label": "Average balance carried ($)", "default": 3000, "min": 0, "step": 250},
+        {"key": "rate", "label": "Interest rate on balances (%)", "default": 22, "min": 0, "max": 60, "step": 0.5},
+        {"key": "funding", "label": "Your cost of funds (%)", "default": 5, "min": 0, "max": 30, "step": 0.5},
+        {"key": "loss", "label": "Credit losses per year (% of balance)", "default": 4, "min": 0, "max": 100, "step": 0.5, "role": "loss"},
+        {"key": "spend", "label": "Card spending per year ($)", "default": 12000, "min": 0, "step": 1000},
+        {"key": "interchange", "label": "Interchange earned (% of spending)", "default": 1.8, "min": 0, "max": 5, "step": 0.1},
+        {"key": "rewards", "label": "Rewards paid (% of spending)", "default": 1.0, "min": 0, "max": 5, "step": 0.1},
+        {"key": "annual_fee", "label": "Annual fee ($)", "default": 0, "min": 0, "step": 25},
+        {"key": "servicing", "label": "Cost of servicing the card, per year ($)", "default": 60, "min": 0, "step": 10},
+        {"key": "years", "label": "Years the card stays active", "default": 5, "min": 0.1, "step": 0.5, "role": "stay"},
+        {"key": "discount", "label": "Yearly discount rate (%)", "help": "How much less a dollar next year is worth to you than a dollar today (your cost of money).", "default": 8, "min": 0, "max": 50, "step": 1}
+      ]
+    },
+    "insurance": {
+      "label": "Insurance",
+      "customer": "new policy",
+      "inputs": [
+        {"key": "premium", "label": "Yearly premium ($)", "default": 1200, "min": 1, "step": 50},
+        {"key": "claims", "label": "Claims, as % of premium", "default": 65, "min": 0, "max": 200, "step": 1, "role": "loss"},
+        {"key": "expenses", "label": "Running costs, as % of premium", "help": "Commissions, admin and servicing; not the cost of winning the customer.", "default": 20, "min": 0, "max": 100, "step": 1},
+        {"key": "years", "label": "Years a policy is renewed, on average", "default": 4, "min": 0.1, "step": 0.5, "role": "stay"},
+        {"key": "discount", "label": "Yearly discount rate (%)", "help": "How much less a dollar next year is worth to you than a dollar today (your cost of money).", "default": 8, "min": 0, "max": 50, "step": 1}
+      ]
+    }
+  }
+}

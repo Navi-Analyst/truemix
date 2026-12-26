@@ -1,0 +1,40 @@
+# Virtual environment (libraries can be reinstalled; too big for GitHub)
+.venv/
+
+# Python's automatic cache files
+__pycache__/
+*.pyc
+
+# Jupyter auto-save copies
+.ipynb_checkpoints/
+
+# Secrets such as API keys (for the AI layer later); never upload these
+.env
+
+# Windows / editor clutter
+Thumbs.db
+.vscode/
+
+# Claude Code local settings (personal; the shared .claude/agents/ folder IS saved)
+.claude/settings.local.json
+
+# Generated chart pages (rebuild with: python -m src.visuals.report)
+clients/*/results/*.html
+# Output of the latest run from the Run page (local mode)
+clients/*/results/last_run.log
+
+# Real client data never goes to GitHub: only the synthetic demo client is shared.
+clients/*
+!clients/demo_ecommerce/
+!clients/real_brand_conjura/
+
+# Bayesian model working files (posterior samples) stay on the owner's PC: large, and the app never needs them.
+clients/*/models/
+*.nc
+
+# Downloaded outside benchmarks and their model runs (only the summary in docs/benchmarks is shared)
+/benchmarks/
+.venv-meridian/
+
+# Older exports replaced through the Run page (kept locally as backups)
+clients/*/data/_replaced/

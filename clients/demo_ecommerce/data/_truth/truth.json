@@ -1,0 +1,125 @@
+{
+  "description": "True parameters used to create the data",
+  "campaigns": [
+    {
+      "platform": "google_ads",
+      "campaign": "Search_Brand",
+      "true_roi": 3.0,
+      "true_mroi": 0.936,
+      "mroi_spend_level": 650.99,
+      "adstock_decay": 0.1,
+      "hill_shape": 0.9,
+      "half_saturation_x_avg": 0.7,
+      "had_budget_test": false,
+      "total_spend": 417760.16,
+      "true_revenue": 1253280.48
+    },
+    {
+      "platform": "google_ads",
+      "campaign": "Search_NonBrand",
+      "true_roi": 2.2,
+      "true_mroi": 1.33,
+      "mroi_spend_level": 1465.65,
+      "adstock_decay": 0.2,
+      "hill_shape": 1.2,
+      "half_saturation_x_avg": 1.3,
+      "had_budget_test": true,
+      "total_spend": 933305.99,
+      "true_revenue": 2053273.18
+    },
+    {
+      "platform": "google_ads",
+      "campaign": "PMax_Shopping",
+      "true_roi": 2.0,
+      "true_mroi": 0.811,
+      "mroi_spend_level": 1222.14,
+      "adstock_decay": 0.3,
+      "hill_shape": 1.0,
+      "half_saturation_x_avg": 1.0,
+      "had_budget_test": true,
+      "total_spend": 752754.66,
+      "true_revenue": 1505509.32
+    },
+    {
+      "platform": "google_ads",
+      "campaign": "YouTube_Awareness",
+      "true_roi": 1.2,
+      "true_mroi": 1.618,
+      "mroi_spend_level": 842.68,
+      "adstock_decay": 0.6,
+      "hill_shape": 2.2,
+      "half_saturation_x_avg": 1.4,
+      "had_budget_test": false,
+      "total_spend": 522008.25,
+      "true_revenue": 626409.9
+    },
+    {
+      "platform": "meta_ads",
+      "campaign": "Prospecting_Broad",
+      "true_roi": 1.6,
+      "true_mroi": 1.523,
+      "mroi_spend_level": 1683.76,
+      "adstock_decay": 0.5,
+      "hill_shape": 1.5,
+      "half_saturation_x_avg": 1.6,
+      "had_budget_test": true,
+      "total_spend": 1138849.8,
+      "true_revenue": 1822159.68
+    },
+    {
+      "platform": "meta_ads",
+      "campaign": "Retargeting_DPA",
+      "true_roi": 2.5,
+      "true_mroi": 0.724,
+      "mroi_spend_level": 692.79,
+      "adstock_decay": 0.2,
+      "hill_shape": 0.8,
+      "half_saturation_x_avg": 0.6,
+      "had_budget_test": false,
+      "total_spend": 480654.79,
+      "true_revenue": 1201636.97
+    },
+    {
+      "platform": "tiktok_ads",
+      "campaign": "Awareness_Spark",
+      "true_roi": 1.0,
+      "true_mroi": 0.92,
+      "mroi_spend_level": 648.95,
+      "adstock_decay": 0.55,
+      "hill_shape": 1.8,
+      "half_saturation_x_avg": 1.2,
+      "had_budget_test": true,
+      "total_spend": 414748.73,
+      "true_revenue": 414748.73
+    }
+  ],
+  "lift_tests": [
+    {
+      "test_id": "LT-001",
+      "campaign": "Search_Brand",
+      "true_incremental": 45438.46,
+      "true_roi_in_test": 3.338,
+      "measured_roi_in_test": 3.435
+    },
+    {
+      "test_id": "LT-002",
+      "campaign": "Retargeting_DPA",
+      "true_incremental": 48135.87,
+      "true_roi_in_test": 2.375,
+      "measured_roi_in_test": 2.569
+    }
+  ],
+  "baseline_revenue": 8123531.31,
+  "promotion_revenue": 905629.44,
+  "media_revenue": 8874627.49,
+  "promotion_lift_per_discount_point": 4.0,
+  "average_spend_correlation": 0.4,
+  "planted_issues": [
+    "meta_ads: 3 duplicate rows",
+    "tiktok_ads: missing 2025-06-10 to 2025-06-16",
+    "google_ads: negative Cost on 2025-08-02",
+    "google_ads: Clicks > Impr. on 2025-12-30",
+    "meta_ads: 10x spend spike on 09/21/2025"
+  ],
+  "real_spike_to_keep": "meta_ads Retargeting_DPA 2025-11-28 (Black Friday push, 6x)"
+}

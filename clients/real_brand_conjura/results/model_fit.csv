@@ -1,0 +1,4 @@
+model,target,data_version,train_start,train_end,holdout_mape,r2,calibrated_on,grain,holdout_days,candidates_tried,candidates_valid,models_kept,median_rssd,seed,target_accept,draws_per_chain,runtime_min,peak_memory_mb,rhat_max,ess_bulk_min,ess_tail_min,divergences,bfmi_min,max_treedepth_share,derived_rhat_max,derived_ess_min
+ridge,revenue,e565b270,2022-06-02,2024-05-31,0.23898887531248267,0.5621121635578403,,daily,90,6000.0,5705.0,57.0,0.15390860460372113,,,,,,,,,,,,,
+pymc_mmm,revenue,e565b270,2022-06-06,2024-05-20,0.0722980036761954,0.7664752324496691,,weekly,91,,,,,20261212.0,0.95,2000.0,0.17,724.0,1.0028,1594.1823,1594.9659,0.0,0.9149,0.0,1.0029,1916.2032
+regression,revenue,e565b270,2022-06-02,2024-05-31,0.23969497464240455,0.5666409429593307,,daily,90,,,,,,,,,,,,,,,,,

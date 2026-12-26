@@ -1,0 +1,29 @@
+model,target,campaign,current_spend,recommended_spend,expected_change,guardrail_applied,scenario,extra_share,platform,change_share,expected_change_low,expected_change_high,period,voters,data_version
+regression,revenue,Awareness_Spark,651.58,586.42,-72.3955242960825,hit its -10% limit,same budget,0.0,tiktok_ads,-0.1,-72.3955242960825,-72.3955242960825,per day,"regression, ridge, pymc_mmm",c95f8a0f
+regression,revenue,PMax_Shopping,1223.0,1192.33,-40.660814996910176,,same budget,0.0,google_ads,-0.0251,-40.660814996910176,-40.660814996910176,per day,"regression, ridge, pymc_mmm",c95f8a0f
+regression,revenue,Prospecting_Broad,1681.66,1849.83,238.96456580901304,hit its +10% limit,same budget,0.0,meta_ads,0.1,238.96456580901304,238.96456580901304,per day,"regression, ridge, pymc_mmm",c95f8a0f
+regression,revenue,Retargeting_DPA,694.05,624.65,-85.63169117731786,hit its -10% limit,same budget,0.0,meta_ads,-0.1,-85.63169117731786,-85.63169117731786,per day,"regression, ridge, pymc_mmm",c95f8a0f
+regression,revenue,Search_Brand,652.71,587.44,-36.63809258641959,hit its -10% limit,same budget,0.0,google_ads,-0.1,-36.63809258641959,-36.63809258641959,per day,"regression, ridge, pymc_mmm",c95f8a0f
+regression,revenue,Search_NonBrand,1467.73,1614.5,255.63109329318513,hit its +10% limit,same budget,0.0,google_ads,0.1,255.63109329318513,255.63109329318513,per day,"regression, ridge, pymc_mmm",c95f8a0f
+regression,revenue,YouTube_Awareness,844.36,759.92,-97.83577918829508,hit its -10% limit,same budget,0.0,google_ads,-0.1,-97.83577918829508,-97.83577918829508,per day,"regression, ridge, pymc_mmm",c95f8a0f
+ridge,revenue,Awareness_Spark,651.58,716.74,96.883582663075,hit its +10% limit,same budget,0.0,tiktok_ads,0.1,96.883582663075,96.883582663075,per day,"regression, ridge, pymc_mmm",c95f8a0f
+ridge,revenue,PMax_Shopping,1223.0,1216.55,-7.500458393396002,,same budget,0.0,google_ads,-0.0053,-7.500458393396002,-7.500458393396002,per day,"regression, ridge, pymc_mmm",c95f8a0f
+ridge,revenue,Prospecting_Broad,1681.66,1556.48,-171.49689190114555,,same budget,0.0,meta_ads,-0.0744,-171.49689190114555,-171.49689190114555,per day,"regression, ridge, pymc_mmm",c95f8a0f
+ridge,revenue,Retargeting_DPA,694.05,763.46,104.10674389444591,hit its +10% limit,same budget,0.0,meta_ads,0.1,104.10674389444591,104.10674389444591,per day,"regression, ridge, pymc_mmm",c95f8a0f
+ridge,revenue,Search_Brand,652.71,587.44,-36.25882478366805,hit its -10% limit,same budget,0.0,google_ads,-0.1,-36.25882478366805,-36.25882478366805,per day,"regression, ridge, pymc_mmm",c95f8a0f
+ridge,revenue,Search_NonBrand,1467.73,1614.5,312.8505379006849,hit its +10% limit,same budget,0.0,google_ads,0.1,312.8505379006849,312.8505379006849,per day,"regression, ridge, pymc_mmm",c95f8a0f
+ridge,revenue,YouTube_Awareness,844.36,759.92,-84.74823364732072,hit its -10% limit,same budget,0.0,google_ads,-0.1,-84.74823364732072,-84.74823364732072,per day,"regression, ridge, pymc_mmm",c95f8a0f
+pymc_mmm,revenue,Awareness_Spark,651.58,586.42,-64.15684785620829,hit its -10% limit,same budget,0.0,tiktok_ads,-0.1,-64.15684785620829,-64.15684785620829,per day,"regression, ridge, pymc_mmm",c95f8a0f
+pymc_mmm,revenue,PMax_Shopping,1223.0,1100.7,-89.2006641819064,hit its -10% limit,same budget,0.0,google_ads,-0.1,-89.2006641819064,-89.2006641819064,per day,"regression, ridge, pymc_mmm",c95f8a0f
+pymc_mmm,revenue,Prospecting_Broad,1681.66,1802.65,155.9415674472075,,same budget,0.0,meta_ads,0.0719,155.9415674472075,155.9415674472075,per day,"regression, ridge, pymc_mmm",c95f8a0f
+pymc_mmm,revenue,Retargeting_DPA,694.05,763.46,92.7721090588957,hit its +10% limit,same budget,0.0,meta_ads,0.1,92.7721090588957,92.7721090588957,per day,"regression, ridge, pymc_mmm",c95f8a0f
+pymc_mmm,revenue,Search_Brand,652.71,587.44,-66.13341835396636,hit its -10% limit,same budget,0.0,google_ads,-0.1,-66.13341835396636,-66.13341835396636,per day,"regression, ridge, pymc_mmm",c95f8a0f
+pymc_mmm,revenue,Search_NonBrand,1467.73,1614.5,241.58074461859815,hit its +10% limit,same budget,0.0,google_ads,0.1,241.58074461859815,241.58074461859815,per day,"regression, ridge, pymc_mmm",c95f8a0f
+pymc_mmm,revenue,YouTube_Awareness,844.36,759.92,-71.76021322201211,hit its -10% limit,same budget,0.0,google_ads,-0.1,-71.76021322201211,-71.76021322201211,per day,"regression, ridge, pymc_mmm",c95f8a0f
+consensus,revenue,Awareness_Spark,651.58,586.42,-72.3955242960825,hit its -10% limit,same budget,0.0,tiktok_ads,-0.1,-96.79780225168719,-64.15684785620829,per day,"regression, ridge, pymc_mmm",c95f8a0f
+consensus,revenue,PMax_Shopping,1223.0,1147.08,-100.65004486100156,,same budget,0.0,google_ads,-0.0621,-111.57004981304874,-54.95883994246674,per day,"regression, ridge, pymc_mmm",c95f8a0f
+consensus,revenue,Prospecting_Broad,1681.66,1849.83,220.55358910430323,hit its +10% limit,same budget,0.0,meta_ads,0.1,215.0932653714649,238.96456580901304,per day,"regression, ridge, pymc_mmm",c95f8a0f
+consensus,revenue,Retargeting_DPA,694.05,669.9,-37.91209312938952,,same budget,0.0,meta_ads,-0.0348,-42.3800414770169,-29.805566368283507,per day,"regression, ridge, pymc_mmm",c95f8a0f
+consensus,revenue,Search_Brand,652.71,587.44,-36.63809258641959,hit its -10% limit,same budget,0.0,google_ads,-0.1,-66.13341835396636,-36.25882478366805,per day,"regression, ridge, pymc_mmm",c95f8a0f
+consensus,revenue,Search_NonBrand,1467.73,1614.5,255.63109329318513,hit its +10% limit,same budget,0.0,google_ads,0.1,241.58074461859815,312.8505379006849,per day,"regression, ridge, pymc_mmm",c95f8a0f
+consensus,revenue,YouTube_Awareness,844.36,759.92,-84.74823364732072,hit its -10% limit,same budget,0.0,google_ads,-0.1,-97.83577918829508,-71.76021322201211,per day,"regression, ridge, pymc_mmm",c95f8a0f

@@ -1,0 +1,14 @@
+{
+  "platform": "promotions",
+  "kind": "events",
+  "file_name_hints": ["promotion", "promo", "discount"],
+  "date_format": "%Y-%m-%d",
+  "columns": {
+    "Date": "date",
+    "Promotion": "name",
+    "Discount %": "value"
+  },
+  "constants": {
+    "event_type": "promotion"
+  }
+}

@@ -1,0 +1,63 @@
+# TrueMix look: a calm business-software style (owner's decision 2026-12-16, replacing the iPhone look):
+# navy sidebar, light grey page, white cards with thin borders, one blue accent. Light and dark both
+# follow the viewer's device setting.
+
+[client]
+toolbarMode = "minimal"          # hide developer items such as the Deploy button
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+headingFont = "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+headingFontWeights = [650, 600, 600]
+headingFontSizes = ["1.75rem", "1.2rem", "1.0rem"]
+baseFontSize = 14
+baseRadius = "8px"
+buttonRadius = "6px"
+metricValueFontSize = "1.65rem"
+metricValueFontWeight = 650
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#2457C5"                 # business blue (buttons, selected items)
+backgroundColor = "#F5F6F8"              # page
+secondaryBackgroundColor = "#FFFFFF"     # cards and inputs
+textColor = "#18212F"
+borderColor = "#DDE1E7"
+dataframeBorderColor = "#E6E9EE"
+dataframeHeaderBackgroundColor = "#F7F8FA"
+linkColor = "#2457C5"
+greenColor = "#13804B"
+orangeColor = "#B45309"
+redColor = "#C2352B"
+blueColor = "#2457C5"
+
+[theme.light.sidebar]
+backgroundColor = "#14213D"              # deep navy
+secondaryBackgroundColor = "#1E2D4F"
+textColor = "#E7ECF5"
+borderColor = "#2B3B60"
+primaryColor = "#8FB3FF"
+
+[theme.dark]
+primaryColor = "#6F9BFF"
+backgroundColor = "#0E131C"
+secondaryBackgroundColor = "#161D29"
+textColor = "#E6EAF0"
+borderColor = "#2A3342"
+dataframeBorderColor = "#252E3C"
+dataframeHeaderBackgroundColor = "#1A2230"
+linkColor = "#6F9BFF"
+greenColor = "#34C77B"
+orangeColor = "#F0A243"
+redColor = "#F06B5F"
+blueColor = "#6F9BFF"
+
+[theme.dark.sidebar]
+backgroundColor = "#0A1020"
+secondaryBackgroundColor = "#141C2E"
+textColor = "#E6EAF0"
+borderColor = "#222C40"
+primaryColor = "#8FB3FF"

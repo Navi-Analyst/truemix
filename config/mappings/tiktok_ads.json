@@ -1,0 +1,23 @@
+{
+  "platform": "tiktok_ads",
+  "kind": "ads",
+  "file_name_hints": [
+    "tiktok"
+  ],
+  "date_format": "%Y-%m-%d",
+  "columns": {
+    "Date": "date",
+    "Campaign name": "campaign",
+    "Cost": "spend",
+    "Impressions": "impressions",
+    "Clicks": "clicks",
+    "Conversions": "conversions",
+    "Total purchase value": "conv_value",
+    "Currency": "currency"
+  },
+  "optional_columns": [
+    "Conversions",
+    "Total purchase value",
+    "Currency"
+  ]
+}

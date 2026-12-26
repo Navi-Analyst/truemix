@@ -1,0 +1,21 @@
+{
+  "platform": "fx_rates",
+  "kind": "fx",
+  "file_name_hints": [
+    "fx_rate",
+    "fx-rate",
+    "fxrate",
+    "exchange_rate",
+    "exchange-rate",
+    "exchange rate",
+    "exchangerate"
+  ],
+  "date_format": "%Y-%m-%d",
+  "columns": {
+    "Date": "date",
+    "From": "from_currency",
+    "To": "to_currency",
+    "Rate": "rate"
+  },
+  "_note": "Daily exchange rates: 1 unit of From = Rate units of To (e.g. 2026-11-02, EUR, USD, 1.0841)."
+}
