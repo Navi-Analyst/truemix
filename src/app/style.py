@@ -36,7 +36,18 @@ DARK = {"bg": "#0E131C", "card": "#161D29", "text": "#E6EAF0", "text2": "#9AA4B5
 PLATFORM_LIGHT = {"google_ads": "#257de0", "meta_ads": "#f47230", "tiktok_ads": "#00b894", "ga4": "#6a4ce2"}
 PLATFORM_DARK = {"google_ads": "#338ced", "meta_ads": "#e76624", "tiktok_ads": "#00a888", "ga4": "#9887ef"}
 
-STATUS = {"pass": ("All good", "green"), "warn": ("Needs a look", "orange"), "fail": ("Needs fixes", "red")}
+STATUS = {"pass": ("All good", "green"), "warn": ("Needs a look", "orange"), "fail": ("Needs fixes", "red"),
+          "unknown": ("No margin set", "text2")}     # never green when the answer depends on a margin nobody gave
+
+# Where the project lives (shown on the online demo: marketing review 2026-12-25 #1)
+LINKS = {"Code on GitHub": "https://github.com/Navi-Analyst/truemix",
+         "90-second tour": "https://youtu.be/VeMZHXlE0ro",
+         "Write-up": "https://github.com/Navi-Analyst/truemix/blob/main/docs/WRITEUP.md"}
+
+
+def project_links(sep=" · ", color=None):
+    look = f' style="color:{color}"' if color else ""
+    return sep.join(f'<a href="{url}" target="_blank"{look}>{html.escape(name)}</a>' for name, url in LINKS.items())
 
 # How models are written for people (agreed 2026-12-16; internal names stay in the data).
 # Model 2 reimplements Robyn's method in Python; it is not the R package, so never just "Robyn".
@@ -225,6 +236,8 @@ def brand():
     root = Path(__file__).resolve().parents[2] / "assets"
     st.logo(str(root / "truemix_logo.svg"), icon_image=str(root / "truemix_icon.svg"), size="large")
     st.sidebar.caption("Marketing mix measurement")
+    if read_only():                                    # the online demo: where the code, tour and write-up are
+        st.sidebar.markdown(f'<p class="cp-card-sub">{project_links("<br>", color="#C9D3E3")}</p>', unsafe_allow_html=True)
 
 
 CLIENT_WIDGET = "client_pick"          # the sidebar selector; session_state["client"] holds the choice itself

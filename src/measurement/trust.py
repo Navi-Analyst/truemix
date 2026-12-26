@@ -394,11 +394,11 @@ def what_if_sentence(w):
     for _, r in w.iterrows():
         measure = WHAT_IF_MEASURE.get(r["measure"], r["measure"])
         if width(r, "after") < 0.9 * width(r, "before"):
-            parts.append(f"narrow its {measure} from {rng(r, 'before')} to about {rng(r, 'after')}")
+            parts.append(f"narrow PyMC-Marketing's range for its {measure} from {rng(r, 'before')} to about {rng(r, 'after')}")
         elif measure == "next $1":
             parts.append("say little about the next $1 (a budget test answers that)")
         else:
-            parts.append(f"barely narrow its {measure} ({rng(r, 'before')})")
+            parts.append(f"barely narrow PyMC-Marketing's range for its {measure} ({rng(r, 'before')})")
     return (f"A typical 4-week holdout test on {w['channel'].iloc[0]} would likely {' and '.join(parts)}. "
             "It narrows the range; only the real test shows where the answer lands.")
 

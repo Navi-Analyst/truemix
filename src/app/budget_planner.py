@@ -155,7 +155,8 @@ def page():
         return
     rules, spend, locked = guardrails(client), base["spend"], base["locked"]
 
-    mode = st.segmented_control("What do you want to plan?", MODES, default=MODES[0]) or MODES[0]
+    first = MODES[2] if style.role() == "Executive" else MODES[0]   # executives arrive from "trim" (review 2026-12-25 #6)
+    mode = st.segmented_control("What do you want to plan?", MODES, default=first) or first
     extra = 0.0
     if mode == MODES[1]:
         extra = st.slider("How much more budget?", 1, 20, 5, format="%d%%") / 100
@@ -256,7 +257,7 @@ def _advice_notes(client, ctx, campaigns, today, plan):
         test, nxt = tested.get(c), results.loc[results["campaign"] == c, "mroi"]
         if test and p - t <= -1 and test["roi"] > be and len(nxt) and nxt.max() < test["low"]:
             note += (f" Its lift test measured ${test['roi']:.2f} per $1 for the whole channel, but the next $1 brings "
-                     f"back less (${nxt.min():.2f}–${nxt.max():.2f}), which is why moving some of it elsewhere still helps.")
+                     f"back less (${nxt.min():.2f}–${nxt.max():.2f} across the {len(nxt)} models the planner uses), which is why moving some of it elsewhere still helps.")
         notes[c] = note.strip()
     return notes
 
@@ -282,10 +283,13 @@ def _same_budget(ctx, plan, today, info, client):
                    help=f"{moved / _month(today.sum()):.1%} of the monthly budget changes campaign.")
     cols[2].metric("Campaigns to change", int((np.abs(plan - today) >= 1).sum()))
     fmt = (lambda v: ("+" if v >= 0 else "") + style.money(v)) if info["is_money"] else (lambda v: f"{v:+,.0f}")
-    cols[3].metric(f"{info['result_name'].capitalize()} change per month",
+    cols[3].metric(f"Models expect ({info['result_name']} per month)",     # not a forecast (review 2026-12-25 #7)
                    fmt(lo) if abs(hi - lo) < 1 else f"{fmt(lo)} – {fmt(hi)}",
                    help="Expected change, from the most cautious model to the most optimistic. Real gains in our tests "
                         "were smaller than the models expected.")
+    st.markdown('<p class="cp-card-sub" style="margin-top:-.4rem">What the models expect, not a forecast: in every '
+                "test with known answers, the real gain was smaller (often several times smaller).</p>",
+                unsafe_allow_html=True)
     left, right = st.columns([1, 1])
     with left:
         with style.card("plan_chart", "Today vs suggested", help="Monthly budget per campaign."):

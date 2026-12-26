@@ -103,7 +103,7 @@ def page():
             "week, a negative cost, more clicks than impressions, a 10× spend spike.\n"
             "- **One real spike to keep:** a deliberate Black Friday push on Retargeting (6× normal spend). "
             "It looks like an error but isn't; a person decided to keep it.\n"
-            "- **Two lift tests:** one teaches PyMC-Marketing (Search Brand); the other is kept as an independent "
+            "- **Two lift tests:** one teaches PyMC-Marketing and Google Meridian (Search Brand); the other is kept as an independent "
             "check (Retargeting), and its test type is left blank so TrueMix has to suggest it.\n"
             "- **Search Brand** saturates early, so it looks flat and blends into the baseline: the models "
             "without the lift test badly underrate it.")
@@ -114,7 +114,9 @@ def page():
         st.markdown(
             "**Shown on this sample:** the data pipeline catches every planted error; the models' predictions "
             "of hidden weeks are close; with the lift test, PyMC-Marketing recovers each campaign's average "
-            "return closely, and the advice's trim calls match the answer key.\n\n"
+            "return closely; the advice never points the wrong way, though at the $2 break-even no channel's true "
+            "next dollar pays back, so any trim call would match the answer key (the models underrate YouTube's next "
+            "dollar: about $0.79 against a true $1.62).\n\n"
             "**Not shown yet:**\n"
             f"- **On data we didn't design:** on an independent benchmark ([Heusch 2026]({HEUSCH})) no model "
             "recovered the returns reliably.\n"

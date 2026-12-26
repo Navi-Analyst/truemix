@@ -34,6 +34,7 @@ HOLDOUT_SHARE, HOLDOUT_WEEKS = 0.10, 4          # ads off for 10% of the audienc
 BUDGET_STEP, BUDGET_WEEKS = 0.30, 6             # spend +/-30% for 6 weeks (the trust check's advice: 30% for 4-6 weeks)
 MOVE_STEP = 0.10                                # the advice's own move (grow or trim up to 10%)
 RECENT_DAYS = 90                                # "today's spend" = the last 90 days, like the advice
+OLD_DATA_DAYS = 92                              # data that end longer ago than this: refresh before scheduling a test
 UNSURE_CHECKS = ("models_disagree", "data_taught_little", "wide_ranges")
 
 TESTS = {"holdout": "Holdout", "budget_test": "Budget test", "measure_move": "Measure the move", "none": "No test needed now"}
@@ -62,6 +63,16 @@ def first_clean_weeks(after, weeks, profile):
             return start, days[-1]
         start = max(bad) + pd.Timedelta(days=7 - max(bad).day_of_week)                   # the Monday after
     return start, start + pd.Timedelta(days=7 * weeks - 1)
+
+
+def data_too_old(client, today=None):
+    """The data's last day when it is too long ago to schedule a test from (marketing review 2026-12-25 #5), else None."""
+    ads = load_table(client, "ads_daily")
+    if ads.empty:
+        return None
+    last = pd.to_datetime(ads["date"]).max()
+    today = pd.Timestamp(today or pd.Timestamp.today()).normalize()
+    return last if (today - last).days > OLD_DATA_DAYS else None
 
 
 def plan(client, target=None, save=True):

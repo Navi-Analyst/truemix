@@ -75,8 +75,11 @@ def test_settings_page_saves_the_margin_and_shows_the_break_even(demo_copy):
 
 def test_budget_planner_shows_profit_only_when_a_margin_is_set(demo_copy):
     client = _demo_results(demo_copy)
-    planner = lambda: AppTest.from_string("from src.app import style\nstyle.inject_css()\n"
-                                          "from src.app.budget_planner import page\npage()", default_timeout=60).run()
+    def planner():                                   # the Marketer view opens on "Shift" (executives on "Cut budget")
+        at = AppTest.from_string("from src.app import style\nstyle.inject_css()\n"
+                                 "from src.app.budget_planner import page\npage()", default_timeout=60)
+        at.session_state["role"] = "Marketer"
+        return at.run()
     at = planner()
     assert not at.exception and not any("Profit:" in m.value for m in at.markdown)
     _set(client, profit_margin=0.4, model3_run="standard")

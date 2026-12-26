@@ -168,8 +168,11 @@ def page():
                 st.markdown(line, unsafe_allow_html=True)
 
     # --- A test plan for every channel (planning/test_planner.py; computed live from the saved tables) -----
-    from src.planning.test_planner import TESTS, plan
+    from src.planning.test_planner import TESTS, data_too_old, plan
     tp = plan(client, target, save=False)
+    from src.app.about import is_sample
+    old = None if is_sample(client) else data_too_old(client)   # no dates from old data (review 2026-12-25 #5);
+    #                                                         the sample shop is a fixed snapshot, so it keeps its dates
     with style.card("plan", "Test plan for every channel",
                     help="One test per channel, most useful first. A holdout shows what the channel earns overall; "
                          "a budget test (or the advised move, held steady) shows what the next $1 brings back. "
@@ -180,6 +183,9 @@ def page():
         if tp.empty:
             st.info("The test plan appears once the models have run on today's data.")
         else:
+            if old is not None:
+                st.markdown(f'<p class="cp-card-sub">Your data end {old.day} {old:%b %Y}: refresh them before scheduling '
+                            "these tests, so they start from today's spend.</p>", unsafe_allow_html=True)
             name_of = lambda c: style.campaign_name(c)
             links = {name_of(c): c for c in tp["campaign"]}
             unit = _usd if money else (lambda v: f"{v:.3f}")
@@ -198,7 +204,8 @@ def page():
                 "#": tp["rank"].astype(str),
                 "Channel": [name_of(c) for c in tp["campaign"]],
                 "Test": [TESTS[k] for k in tp["test"]],
-                "When": [("–" if pd.isna(a) else f"{a:%d %b} – {b:%d %b %Y}") for a, b in zip(tp["start_date"], tp["end_date"])],
+                "When": [("–" if pd.isna(a) else "after a data refresh" if old is not None else f"{a:%d %b} – {b:%d %b %Y}")
+                         for a, b in zip(tp["start_date"], tp["end_date"])],
                 "Ad spend": ["–" if k == "none" else amount(v) for k, v in zip(tp["test"], tp["spend_change"])],
                 ("Sales" if money else info["result_name"].capitalize() + "s"):
                     ["–" if k == "none" else f"{amount(lo)} to {amount(hi)}"

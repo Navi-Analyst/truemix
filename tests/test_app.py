@@ -134,9 +134,19 @@ def test_what_to_do_warns_when_data_issues_wait(demo_copy):
     assert "waiting for your analytics team" in at.warning[0].value and "2 clear data error" in at.warning[0].value
 
 
-def _planner():
-    return AppTest.from_string("from src.app import style\nstyle.inject_css()\n"
-                               "from src.app.budget_planner import page\npage()", default_timeout=60)
+def _planner(role="Marketer"):
+    """The planner opens on "Shift" for marketers and analysts, on "Cut budget" for executives."""
+    at = AppTest.from_string("from src.app import style\nstyle.inject_css()\n"
+                             "from src.app.budget_planner import page\npage()", default_timeout=60)
+    at.session_state["role"] = role
+    return at
+
+
+def test_budget_planner_opens_on_cut_budget_for_executives(demo_copy):
+    _demo_results(demo_copy)
+    at = _planner("Executive").run()
+    assert not at.exception and at.segmented_control[0].value == "Cut budget"
+    assert "Budget to take out" in _tiles(at)
 
 
 def test_budget_planner_waits_for_results(demo_copy):
@@ -377,6 +387,8 @@ def _page_text(module, channel=None):
                              f"from src.app.{module} import page\npage()", default_timeout=90)
     if channel:
         at.query_params["channel"] = channel
+    if module == "budget_planner":
+        at.session_state["role"] = "Marketer"            # the "Shift" mode these checks read
     at.run()
     assert not at.exception, module
     text = " ".join([m.value for m in at.markdown] + [c.value for c in at.caption]

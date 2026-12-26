@@ -423,7 +423,7 @@ def test_what_if_adds_an_imagined_test_and_explains_it(demo_copy):
                        "after_low": lo, "after_high": hi, "reliable": True}
                       for m, lo, hi in [("average ROI", 0.7, 1.1), ("next-dollar ROI", 0.21, 2.95)]])
     text = what_if_sentence(w)
-    assert "narrow its return per $1 from" in text and "say little about the next $1" in text
+    assert "narrow PyMC-Marketing's range for its return per $1 from" in text and "say little about the next $1" in text
 
 
 def test_one_off_events_become_controls_and_what_if_weeks_explains_them(demo_copy):

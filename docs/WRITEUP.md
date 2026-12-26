@@ -20,8 +20,8 @@ Three things make marketing measurement hard, and most tools hide at least one o
 
 1. **Platforms over-claim.** Google, Meta and TikTok count every sale their ads touched, including people who
    would have bought anyway. In the demo, Meta reports $4.05 back per $1 on retargeting; the true figure is $2.50.
-2. **A good fit doesn't mean the right answer.** Every model in TrueMix predicts hidden weeks of revenue within
-   about 2% (a simple guess misses by 14%). Yet on brand search they disagree by a factor of eight.
+2. **A good fit doesn't mean the right answer.** On the demo, every model in TrueMix predicts hidden weeks of revenue
+   within about 2% (a simple guess misses by 14%). Yet on brand search they disagree by a factor of eight.
 3. **Budget moves depend on the next dollar, not the average one.** A channel can return $3 per $1 on average
    and still waste the next dollar because it's saturated. In the demo, brand search and retargeting have the
    best average returns ($3.00 and $2.50) but are among the worst places for the next dollar ($0.94 and
@@ -54,8 +54,11 @@ when the ranges are narrow, and the app labels weak evidence as weak.
 
 **Advice only when every model is sure.** A channel gets "room to grow" or "consider trimming" only when every
 model's 90% range for the *next* dollar sits on the same side of break-even. Otherwise the answer is "keep as
-is" or "don't move money yet", together with the test that would settle it. On the demo, every "trim" call is
-right by the answer key.
+is" or "don't move money yet", together with the test that would settle it. On the demo, no channel's true next
+dollar reaches the $2 break-even, so a "trim" call couldn't be wrong there: TrueMix flagged 4 of 7 channels and never
+suggested growing one. Its weak spot is YouTube: the models put its next $1 at about $0.79 against a true $1.62.
+That is still below break-even, so the call holds, but at a 65% margin ($1.54 break-even) trimming YouTube would be
+wrong.
 
 **Lift tests as the referee, with one kept back.** The Bayesian models learn from one lift test; the other is
 kept as an independent check that no model has seen. Holdout tests are compared with what each model says going
@@ -110,9 +113,9 @@ $0.44–$0.56; the two with it say $2.96–$3.61; the test measured $3.44; the t
 
 **Outside the demo, it hasn't passed yet.** On an independent synthetic benchmark (Heusch 2026), neither
 Bayesian model beat its own starting assumptions. Both failed in the same way, which points to the data, not
-to one model's settings. On 63 real online brands (the Conjura dataset, no answer key), the pipeline handled
-messy data without a crash in 390 runs, but on smaller brands the models often predicted no better than a
-simple average. TrueMix's "Can we trust this?" checks now flag those cases instead of hiding them. One of those
+to one model's settings. On 63 real online brands (the Conjura dataset, no answer key), crashes found
+in the first 24 were fixed, then 390 runs on 39 new brands had none.
+But on smaller brands the models often predicted no better than a simple average. TrueMix's "Can we trust this?" checks now flag those cases instead of hiding them. One of those
 real brands is in the live demo as a second client: there the models clearly disagree (the two simpler ones put
 the main channels at $4.70–$12 back per $1, PyMC-Marketing at about $1.10, and Meridian refuses to give an answer
 because its checks fail), so the advice for those channels is "don't move money yet", which is the honest answer.

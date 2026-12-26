@@ -39,7 +39,10 @@ TrueMix shows all of these side by side instead of picking one. It is built arou
 2. **Say how sure we are.** Every return-on-spend figure comes with a 90% range. A channel only gets
    "room to grow" or "consider trimming" when *every* model's range sits on the same side of break-even.
    Otherwise the answer is "keep as is" or "don't move money yet", with the test that would settle it.
-   On the demo, all four "consider trimming" calls are right by the answer key, and no call points the wrong way.
+   On the demo, though, no channel's true next dollar reaches the $2 break-even, so a "trim" call couldn't be
+   wrong there: TrueMix flagged 4 of 7 channels and never suggested growing one. Its weak spot is YouTube: the
+   models put its next $1 at about $0.79 against a true $1.62. That is still below break-even, so the call holds,
+   but at a 65% margin ($1.54 break-even) trimming YouTube would be wrong.
 3. **A data pipeline that fixes itself, with approval.** Platform detection, column mapping and quality
    checks run automatically. Only identical duplicate rows are fixed without asking (logged, and it can be
    undone); anything unclear waits for a person. Before any model runs, a readiness check stops the run if
@@ -130,7 +133,7 @@ after the fact. Details in [`docs/benchmarks/`](docs/benchmarks/) and the statis
 | Next-dollar return (what budget moves depend on) | **Not solved.** No model ranks the campaigns reliably, which is why the planner moves at most 10% and only where all models agree. |
 | Budget planner, 23 datasets with known truth (demo + 22 from an independent benchmark) | The careful same-budget plan **never lost money** (median 96% of the best possible gain). The models' own picks for **extra** money and for a **cut** beat an even spread in 22 of 23 datasets but lost once each, so for those the app starts from an even spread and lets you decide. The models predicted 2–13× more gain than really came, so no predicted gain is shown as a promise. |
 | Independent synthetic benchmark (Heusch 2026), PyMC-Marketing and Meridian | **Not passed.** Neither beat its own starting assumptions on average return. Both libraries failed in the same way (a lift test fixed one channel and the excess moved to another), which points to the data, not one model's settings. |
-| 63 real online brands (Conjura dataset, no answer key) | **Not passed, but encouraging.** The pipeline handled real data (no crashes in 390 runs); on small brands the models often predicted no better than a simple average. The "Can we trust this?" checks now flag those cases. |
+| 63 real online brands (Conjura dataset, no answer key) | **Not passed, but encouraging.** Crashes found in the first 24 brands were fixed; then 390 runs on 39 new brands had none. On small brands the models often predicted no better than a simple average. The "Can we trust this?" checks now flag those cases. |
 
 **In short:** the pipeline, the comparison and the planner's safety rules work. The models' accuracy has
 not yet been shown on real data. The next steps are a review by an outside MMM practitioner and a real pilot

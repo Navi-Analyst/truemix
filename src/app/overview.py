@@ -93,7 +93,14 @@ def page():
     client = style.client_picker()
     target, info = choose_target(client)
     style.header("Overview", "What your marketing is driving, and where to look next.", client)
-    if is_sample(client):
+    if is_sample(client) and style.read_only():         # a stranger's first screen (marketing review 2026-12-25 #1)
+        st.markdown('<div style="border:1px solid rgba(128,128,128,.25);border-radius:8px;padding:.6rem .9rem;'
+                    'margin:0 0 .8rem 0"><b>TrueMix</b> compares four marketing mix models (including Google Meridian '
+                    'and PyMC-Marketing), shows how sure each answer is, and checks them against lift tests. This demo '
+                    'runs on a made-up shop with a known answer key (' + style.linked("About this demo", "about")
+                    + ').<br><span class="cp-card-sub">' + style.project_links() + "</span></div>",
+                    unsafe_allow_html=True)
+    elif is_sample(client):
         st.markdown('<p class="cp-card-sub">Sample data from a made-up shop, with a known answer key: '
                     + style.linked("About this demo", "about") + "</p>", unsafe_allow_html=True)
     elif client_settings(client).get("source"):        # outside data: say where it came from (and its licence)
@@ -185,6 +192,11 @@ def pays_back_line(client, target, returns):
     lo, hi = min(returns), max(returns)
     mid = (lo + hi) / 2
     value = be["value"] or 1.0
+    if not be["margin"]:                                # no margin: whether it pays is unknown (review 2026-12-25 #3)
+        text = (f"The ads bring back ${lo:.2f} to ${hi:.2f} in sales per $1. Whether that "
+                "pays depends on your profit margin (at 50% you'd need $2.00 back): ")
+        return (f'<p style="margin:.2rem 0 .8rem 0">{style.pill("unknown")} {html.escape(text)}'
+                + style.linked("set your margin", "settings") + ".</p>")
     if lo >= value:
         status, says = "pass", "pay for themselves on the first purchase"
     elif mid >= value:
@@ -218,10 +230,12 @@ def summary(client, target, info, models, advice, actions, monthly):
     with middle, style.card("exec_next", "What would make us surer",
                             help="The test that would settle the most, from the test plan (ranked by how much spend it "
                                  "covers and how unsure the models are)."):
-        plan = _read(client, "test_plan", target)
+        from src.planning.test_planner import data_too_old, plan as test_plan
+        plan = test_plan(client, target, save=False)      # live, so the dates match Experiments (review 2026-12-25 #5)
         plan = plan[plan["test"] != "none"].sort_values("rank") if len(plan) else plan
         if len(plan):
-            st.markdown(_next_test(plan.iloc[0], advice, money))
+            st.markdown(_next_test(plan.iloc[0], advice, money,
+                                   None if is_sample(client) else data_too_old(client)))  # the sample is a fixed snapshot)
         elif len(actions):
             a = actions.sort_values("rank").iloc[0]
             st.markdown(f"**{html.escape(style.clean_names(a['action'], names))}**")
@@ -271,14 +285,14 @@ def _do_now(client, target, models, advice, monthly, money):
     return "".join(out)
 
 
-def _next_test(t, advice, money):
+def _next_test(t, advice, money, old=None):
     """The top test in the plan, said as what's unsure and what the test would tell you (review #2, #12)."""
     name = style.campaign_name(t["campaign"])
     fmt = (lambda x: f"${x:.2f}") if money else (lambda x: f"{x:.3f}")
     verdict = advice.set_index("campaign")["verdict"].get(t["campaign"]) if len(advice) else None
     agree = {"trim": "The models agree extra money there is below break-even, but",
              "grow": "The models agree extra money there pays back, but"}.get(verdict, "The models")
-    now = f"{fmt(t['now_low'])} to {fmt(t['now_high'])} per $1"
+    now = f"{fmt(t['now_low'])} to {fmt(t['now_high'])} per $1 across the models' ranges"
     if t["test"] == "holdout":
         lines = [f"**{name}.** {agree} {'not on' if verdict in ('trim', 'grow') else 'disagree on'} what the channel "
                  f"earns overall ({now}). A {int(t['weeks'])}-week holdout would tell you whether it pays for itself "
@@ -291,14 +305,15 @@ def _next_test(t, advice, money):
                  f"next $1 there really brings back ({now} today)."]
     when = f"{pd.Timestamp(t['start_date']).day} {pd.Timestamp(t['start_date']):%b} to " \
            f"{pd.Timestamp(t['end_date']).day} {pd.Timestamp(t['end_date']):%b %Y}"
-    lines.append(f"When: {when}.")
+    lines.append(f"When: your data end {old.day} {old:%b %Y}; refresh them before scheduling a test." if old is not None
+                 else f"When: {when}.")
     if money and pd.notna(t.get("sales_change_mid")):
         lo, hi = sorted([t["sales_change_low"], t["sales_change_high"]], key=abs)
         word = "lower" if t["sales_change_mid"] < 0 else "higher"
         lines.append(f"Sales {word} by about {style.money(abs(t['sales_change_mid']))} while it runs "
                      f"({style.money(abs(lo))} to {style.money(abs(hi))}).")
     if pd.notna(t.get("after_low")) and pd.notna(t.get("after_high")):
-        lines.append(f"Afterwards the range would be about {fmt(t['after_low'])} to {fmt(t['after_high'])}.")
+        lines.append(f"Afterwards PyMC-Marketing's range would be about {fmt(t['after_low'])} to {fmt(t['after_high'])}.")
     return "  \n".join(lines).replace("$", "\\$")
 
 
@@ -433,4 +448,5 @@ def _detail(client, target, info, models, ads, platform_of, start, days, period,
                                        "Channel": lambda v: style.linked(v, style.channel_link(client, raw_name[v]))}),
                     unsafe_allow_html=True)
         st.caption("Compared: " + ", ".join(style.model_name(m) for m in models)
-                   + ". No model is picked as \"best\": a good fit doesn't prove the returns are right.")
+                   + ". Each range runs from the lowest to the highest model's middle answer (each model's own 90% range is on "
+                   "the channel's page). No model is picked as \"best\": a good fit doesn't prove the returns are right.")

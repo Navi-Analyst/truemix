@@ -33,6 +33,9 @@ Versions are on GitHub (private: github.com/Navi-Analyst/truemix).
 - **MIT License** added (`LICENSE`, holder Navi-Analyst); the README says the included Conjura data keeps its CC BY 4.0 license.
 - **The 90-second video is on YouTube (unlisted): https://youtu.be/VeMZHXlE0ro**, linked from the README and the write-up. Voiced with text to speech in Clipchamp; a timed Windows-voice draft (`voiceover_david_90s.wav`) is kept in Documents\TrueMix-video.
 
+- **Repo split:** the old repo was renamed and made private (full history and working notes); a clean public copy with a fresh history is made by `tools/publish_public.py` (cleans the personal notes, refuses to publish if any remain). The online app now runs from the public copy, so a change reaches visitors only after publishing.
+- **"Ready to go public" marketing review** (13 findings: 3 blockers, 6 should, 4 nice). Applied the blockers and #4-#7, #9: what TrueMix is plus links on the online landing page; no green "pays for itself" without a margin (real brand); honest trim-claim wording (any trim matches the answer key at the $2 break-even; YouTube is the miss); live test dates and no dates from old data; Cut budget first for executives; "Models expect" on the planner tile; every range says what it is; narrower real-data claims. All tests pass.
+
 **Decisions**
 - Resume and LinkedIn advice reviewed: don't call TrueMix "open-source" while the repo is private with no license; say four models (incl. Google Meridian); "never lost money" applies to the careful same-budget plan only.
 

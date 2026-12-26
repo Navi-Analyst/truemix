@@ -153,10 +153,10 @@ def page():
     if money:
         cols[2].metric("Return per $1", _range(mine["roi"].tolist(), lambda v: f"${v:.2f}"),
                        help=f"All the {info['result_name']} this channel caused, divided by all its spend. "
-                            "Range across the models' estimates.")
+                            "Range from the lowest to the highest model's middle answer.")
         cols[3].metric("Next $1 brings back", _range(mine["mroi"].tolist(), lambda v: f"${v:.2f}"),
                        help="What 10% more spend at today's level would bring back per extra $1. This is what a budget "
-                            "change affects. Range across the models' estimates.")
+                            "change affects. Range from the lowest to the highest model's middle answer.")
     else:
         cols[2].metric("Ad spend per extra order", _range([1 / v for v in mine["roi"] if v > 0], lambda v: f"${v:,.0f}"),
                        help="All this channel's spend divided by the extra orders it caused. Range across the models.")
